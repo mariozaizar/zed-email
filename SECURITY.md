@@ -4,7 +4,12 @@ The maintainers of `zed-email` take the security of this project seriously. This
 
 ## Supported Versions
 
-TBD 
+`zed-email` is currently in pre-1.0 development (`0.0.x`). Security fixes are applied to the latest release on `master`.
+
+| Version | Supported |
+| ------- | --------- |
+| `0.0.x` (latest) | :white_check_mark: |
+| Older pre-releases | :x: |
 
 ## Reporting a Vulnerability
 
@@ -18,15 +23,20 @@ Please submit vulnerability reports confidentially through GitHub's [Private Vul
 
 ## Scope
 
-TBD
+The following areas are in scope for security reports:
+
+- **Tree-sitter External Scanner (`tree-sitter-email/src/scanner.c`)**: Memory safety issues (buffer overflows, out-of-bounds reads/writes, serialization/deserialization bugs), unbounded loops, or denial-of-service (excessive CPU/memory usage) triggered by malformed or adversarial `.eml` / `.mbox` inputs.
+- **Grammar & Queries (`tree-sitter-email/grammar.js`, `languages/email/*.scm`)**: Algorithmic complexity / parser hang issues or unsafe injection behavior.
+- **Extension & Build Configuration (`extension.toml`, CI workflows)**: Supply-chain, dependency, or workflow vulnerabilities.
+- **Future LSP / Extension Code (`email-ls`, Rust extension crate)**: Once introduced in Phase 4, any unsafe decoding, path traversal, or arbitrary command execution issues.
 
 ## What to Include in Your Report
 
 To help us reproduce and resolve the issue quickly, please include:
 
-- **Type of vulnerability**: e.g., ReDoS, popup injection, unsafe file export, or workflow issue.
-- **Proof of Concept**: A minimal sample `.eml` file or steps to reproduce.
-- **Environment**: Operating system (macOS, Linux, Windows), Sublime Text build number (or `bat` version), and package version.
+- **Type of vulnerability**: e.g., scanner out-of-bounds read/write, infinite loop / DoS, parser hang, or workflow issue.
+- **Proof of Concept**: A minimal sample `.eml` or `.mbox` file or steps to reproduce.
+- **Environment**: Operating system (macOS, Linux, Windows), Zed version, and `zed-email` version or commit SHA.
 - **Impact**: A brief description of what an attacker could achieve.
 - **Suggested Fix**: Any proposed patch or mitigation, if known.
 

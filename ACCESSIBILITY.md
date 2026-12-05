@@ -12,4 +12,4 @@ We're committed to provide an accessible, inclusive experience for all users and
 If you encounter an accessibility barrier—such as poor contrast in hover popups, missing keyboard alternatives, unclear documentation structure, or missing alt text—please let us know:
 
 - Open an issue using our [Bug report](https://github.com/mariozaizar/zed-email/issues/new?template=bug_report.yml) or [Feature request](https://github.com/mariozaizar/zed-email/issues/new?template=feature_request.yml) form.
-- Include your operating system, Sublime Text build, active color scheme, and any assistive technology you use so we can reproduce and address the issue accurately.
+- Include your operating system, Zed version, active theme, and any assistive technology you use so we can reproduce and address the issue accurately.
