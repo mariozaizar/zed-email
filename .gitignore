@@ -1,5 +1,6 @@
 node_modules/
-grammars/email/build/
-grammars/email/target/
-grammars/email/bindings/
+grammars/
+tree-sitter-email/build/
+tree-sitter-email/target/
+tree-sitter-email/bindings/
 .DS_Store

@@ -7,7 +7,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/mariozaizar/zed-email.git",
-    "directory": "grammars/email"
+    "directory": "tree-sitter-email"
   },
   "scripts": {
     "generate": "tree-sitter generate",

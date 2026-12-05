@@ -12,8 +12,8 @@
         "mbx",
         "msg"
       ],
-      "highlights": "../../languages/email/highlights.scm",
-      "injections": "../../languages/email/injections.scm"
+      "highlights": "../languages/email/highlights.scm",
+      "injections": "../languages/email/injections.scm"
     }
   ],
   "metadata": {
