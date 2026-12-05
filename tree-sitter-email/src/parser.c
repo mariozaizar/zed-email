@@ -1223,14 +1223,12 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
         't', 181,
       );
       if (('!' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
-          lookahead == '.' ||
+      if (('*' <= lookahead && lookahead <= '.') ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1410,7 +1408,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(264);
       END_STATE();
     case 24:
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -1539,13 +1538,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '-') ADVANCE(129);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '.' ||
+      if (lookahead == '*' ||
+          lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1555,13 +1554,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '-') ADVANCE(145);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '.' ||
+      if (lookahead == '*' ||
+          lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1581,13 +1580,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '-') ADVANCE(204);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '.' ||
+      if (lookahead == '*' ||
+          lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1597,13 +1596,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '-') ADVANCE(146);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '.' ||
+      if (lookahead == '*' ||
+          lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1613,13 +1612,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '-') ADVANCE(191);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '.' ||
+      if (lookahead == '*' ||
+          lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1644,13 +1643,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '-') ADVANCE(222);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '.' ||
+      if (lookahead == '*' ||
+          lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1665,13 +1664,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '-') ADVANCE(229);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '.' ||
+      if (lookahead == '*' ||
+          lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1686,13 +1685,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '-') ADVANCE(122);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '.' ||
+      if (lookahead == '*' ||
+          lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('_' <= lookahead && lookahead <= 'z')) ADVANCE(250);
@@ -1710,13 +1709,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(151);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('B' <= lookahead && lookahead <= 'Z') ||
@@ -1728,13 +1727,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'a') ADVANCE(137);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('B' <= lookahead && lookahead <= 'Z') ||
@@ -1760,13 +1759,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'a') ADVANCE(199);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('B' <= lookahead && lookahead <= 'Z') ||
@@ -1778,13 +1777,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'a') ADVANCE(225);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('B' <= lookahead && lookahead <= 'Z') ||
@@ -1814,13 +1813,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'a') ADVANCE(171);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('B' <= lookahead && lookahead <= 'Z') ||
@@ -1832,13 +1831,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'b') ADVANCE(149);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -1858,13 +1857,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'o') ADVANCE(240);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -1878,13 +1877,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'o') ADVANCE(177);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -1904,13 +1903,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'c') ADVANCE(254);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -1934,13 +1933,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'c') ADVANCE(189);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -1952,13 +1951,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'c') ADVANCE(223);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -1982,13 +1981,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'c') ADVANCE(106);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2006,13 +2005,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'd') ADVANCE(272);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2030,13 +2029,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'd') ADVANCE(53);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2048,13 +2047,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'd') ADVANCE(63);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2072,13 +2071,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'd') ADVANCE(148);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2102,13 +2101,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'd') ADVANCE(111);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2126,13 +2125,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(220);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2144,13 +2143,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(131);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2162,13 +2161,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(269);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2186,13 +2185,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(194);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2204,13 +2203,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(36);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2246,13 +2245,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(78);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2272,13 +2271,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'u') ADVANCE(69);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2290,13 +2289,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(215);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2308,13 +2307,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(85);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2346,13 +2345,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(196);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2376,13 +2375,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(163);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2406,13 +2405,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(206);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2424,13 +2423,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(168);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2442,13 +2441,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(48);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2472,13 +2471,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(169);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2490,13 +2489,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(208);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2520,13 +2519,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(179);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2538,13 +2537,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'e') ADVANCE(210);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2564,13 +2563,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(181);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2598,13 +2597,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       );
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2630,13 +2629,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'f') ADVANCE(117);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2654,13 +2653,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'g') ADVANCE(253);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2678,13 +2677,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'g') ADVANCE(119);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2702,13 +2701,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'h') ADVANCE(254);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2726,13 +2725,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'i') ADVANCE(242);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2766,13 +2765,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(203);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2784,13 +2783,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'i') ADVANCE(83);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2808,13 +2807,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'i') ADVANCE(165);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2826,13 +2825,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'j') ADVANCE(103);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2850,13 +2849,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'l') ADVANCE(141);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2868,13 +2867,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'l') ADVANCE(246);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2898,13 +2897,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'l') ADVANCE(248);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2922,13 +2921,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'm') ADVANCE(254);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2946,13 +2945,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(47);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2964,13 +2963,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(91);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -2994,13 +2993,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(230);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3012,13 +3011,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(86);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3030,13 +3029,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(135);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3060,13 +3059,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(81);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3078,13 +3077,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(77);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3096,13 +3095,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(49);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3114,13 +3113,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(217);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3162,13 +3161,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(236);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3186,13 +3185,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n') ADVANCE(234);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3210,13 +3209,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'o') ADVANCE(254);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3234,13 +3233,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'o') ADVANCE(157);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3252,13 +3251,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'o') ADVANCE(272);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3294,13 +3293,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'o') ADVANCE(88);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3318,13 +3317,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'p') ADVANCE(64);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3336,13 +3335,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'p') ADVANCE(98);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3360,13 +3359,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'p') ADVANCE(155);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3384,13 +3383,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'r') ADVANCE(254);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3408,13 +3407,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'r') ADVANCE(183);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3426,13 +3425,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'r') ADVANCE(244);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3466,13 +3465,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'y') ADVANCE(192);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3484,13 +3483,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'r') ADVANCE(97);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3508,13 +3507,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'r') ADVANCE(57);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3532,13 +3531,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'r') ADVANCE(118);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3556,13 +3555,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'r') ADVANCE(107);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3580,13 +3579,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'r') ADVANCE(170);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3604,13 +3603,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 's') ADVANCE(60);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3622,13 +3621,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 's') ADVANCE(272);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3646,13 +3645,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 's') ADVANCE(133);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3676,13 +3675,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 's') ADVANCE(214);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3700,13 +3699,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(181);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3718,13 +3717,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(268);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3742,13 +3741,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(139);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3772,13 +3771,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(95);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3790,13 +3789,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(184);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3808,13 +3807,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(43);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3844,13 +3843,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(44);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3868,13 +3867,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 't') ADVANCE(126);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3892,13 +3891,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'u') ADVANCE(212);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3916,13 +3915,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'u') ADVANCE(164);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3940,13 +3939,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'v') ADVANCE(127);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3964,13 +3963,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'y') ADVANCE(39);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -3988,13 +3987,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'y') ADVANCE(53);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -4012,13 +4011,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'y') ADVANCE(55);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -4034,13 +4033,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       ACCEPT_TOKEN(aux_sym_header_parameter_token1);
       if (lookahead == '!' ||
           ('#' <= lookahead && lookahead <= '\'') ||
-          lookahead == '*' ||
           lookahead == '+' ||
           lookahead == '^' ||
           lookahead == '`' ||
           lookahead == '|' ||
           lookahead == '~') ADVANCE(251);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -4294,7 +4293,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 281:
       ACCEPT_TOKEN(aux_sym_encoded_word_token1);
-      if (lookahead == '-' ||
+      if (lookahead == '*' ||
+          lookahead == '-' ||
           lookahead == '.' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||

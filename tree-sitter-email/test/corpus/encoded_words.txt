@@ -38,3 +38,22 @@ Body text.
               text: (encoded_text))))))
     (body
       (plain_body))))
+
+==================
+RFC 2231 language tag in RFC 2047 charset
+==================
+X-Language-Tag: =?utf-8*en?q?International_Mail?=
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (generic_header
+          name: (header_name)
+          value: (unstructured_value
+            (encoded_word
+              charset: (charset)
+              encoding: (encoding)
+              text: (encoded_text))))))))

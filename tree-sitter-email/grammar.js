@@ -227,10 +227,10 @@ module.exports = grammar({
       alias(/[^<="\r\n \t]+|=/, $.header_text),
     )),
 
-    // RFC 2047 Encoded-Word: =?charset?B|Q?encoded-text?=
+    // RFC 2047 Encoded-Word (with optional RFC 2231 *language tag): =?charset[*lang]?B|Q?encoded-text?=
     encoded_word: $ => seq(
       '=?',
-      field('charset', alias(/[A-Za-z0-9._-]+/, $.charset)),
+      field('charset', alias(/[A-Za-z0-9._*-]+/, $.charset)),
       '?',
       field('encoding', alias(/[BbQq]/, $.encoding)),
       '?',

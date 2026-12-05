@@ -1077,7 +1077,7 @@
             "type": "ALIAS",
             "content": {
               "type": "PATTERN",
-              "value": "[A-Za-z0-9._-]+"
+              "value": "[A-Za-z0-9._*-]+"
             },
             "named": true,
             "value": "charset"
