@@ -7,6 +7,6 @@ description = "Email support for Zed (EML, MBOX, MBX, MSG, MIME, RFC 5322)"
 repository = "https://github.com/mariozaizar/zed-email"
 
 [grammars.email]
-repository = "file:///Users/mariozaizar/Code/zed-email"
+repository = "https://github.com/mariozaizar/zed-email"
 rev = "7d36b36c0274bbdae363115d12abb78acdd2fa11"
 path = "tree-sitter-email"

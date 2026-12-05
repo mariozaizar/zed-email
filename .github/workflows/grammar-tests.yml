@@ -32,8 +32,12 @@ jobs:
       - name: Install tree-sitter-cli
         run: npm --prefix tree-sitter-email ci
 
-      - name: Check Wasm scanner constraints
+      - name: Check extension manifest and Wasm scanner constraints
         run: |
+          if grep -q 'file://' extension.toml; then
+            echo "::error::extension.toml must not reference a local file:// grammar repository URL."
+            exit 1
+          fi
           if grep -q '<ctype\.h>' tree-sitter-email/src/scanner.c; then
             echo "::error::tree-sitter-email/src/scanner.c must not include <ctype.h> (incompatible with Zed Wasm runtime)."
             exit 1
