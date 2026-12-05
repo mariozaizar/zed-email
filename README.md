@@ -41,6 +41,6 @@ For prerequisites, grammar tooling, and local development details, see **[INSTAL
 
 - **Documentation**: [FEATURES.md](FEATURES.md) · [INSTALL.md](INSTALL.md) · [ROADMAP.md](ROADMAP.md) · [TODO.md](TODO.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Community & Policies**: [ACCESSIBILITY.md](ACCESSIBILITY.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [LICENSE.md](LICENSE.md)
-- **Sibling Packages**: [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax) *(Sublime Text & `bat`)* · [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage) *(Sublime Text 3 & TextMate 2)* · [language-eml](https://github.com/mariozaizar/language-eml) *(Pulsar)*
-- **Test Fixtures**: Local samples in [`fixtures/`](fixtures/) · external corpus in [emails](https://github.com/mariozaizar/emails)
+- **Sibling Packages**: [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax) *(Sublime Text 4 & `bat`)* · [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage) *(Sublime Text 3 & TextMate 2)* · [language-eml](https://github.com/mariozaizar/language-eml) *(Pulsar)*
+- **Test Fixtures**: Synced from [emails](https://github.com/mariozaizar/emails) into `fixtures/emails/` via `scripts/sync_fixtures.sh` (plus initial Phase 1 samples in [`fixtures/`](fixtures/))
 - **Created by**: [@mariozaizar](https://about.me/mariozaizar)

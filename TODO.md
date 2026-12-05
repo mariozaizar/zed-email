@@ -61,4 +61,4 @@ Checklist to get the initial **`zed-email`** Proof of Concept running locally in
 ## 6. POC Exit Criteria (Before Phase 2)
 - [ ] Real-world multipart `.eml` and `.mbox` files parse quickly without syntax errors or UI lag.
 - [ ] Decide whether to split the grammar into `mariozaizar/tree-sitter-email` before submitting to `zed-industries/extensions`.
-- [ ] Verify `email` extension ID is still unclaimed in [`zed-industries/extensions`](https://github.com/zed-industries/extensions/tree/main/extensions).
+- [x] Verify `email` extension ID is still unclaimed in [`zed-industries/extensions`](https://github.com/zed-industries/extensions/tree/main/extensions).

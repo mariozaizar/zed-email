@@ -58,7 +58,8 @@ If you discover a potential security vulnerability, please do not open a public 
 3. Add or update corpus tests under `tree-sitter-email/test/corpus/` for any grammar changes.
 4. Attach **before / after screenshots** illustrating any visual changes in highlighting.
 5. Include sample `.eml` snippets in the PR description if introducing syntax rules for new email headers or constructs.
-6. Ensure `extension.toml` points `[grammars.email].repository` to `https://github.com/mariozaizar/zed-email` (not a local `file://` path) before merging.
+6. Fill out the checklist in the [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md).
+7. Ensure `extension.toml` points `[grammars.email].repository` to `https://github.com/mariozaizar/zed-email` (not a local `file://` path) before merging.
 
 ### Pull Request Lifecycle & Review Strategy
 
