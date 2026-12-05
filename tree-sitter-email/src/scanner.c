@@ -1,5 +1,4 @@
 #include "tree_sitter/parser.h"
-#include <ctype.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -122,22 +121,23 @@ static inline bool is_eof(TSLexer *lexer) {
   return lexer->eof(lexer);
 }
 
+static inline char ascii_lower(char c) {
+  return (c >= 'A' && c <= 'Z') ? (char)(c + ('a' - 'A')) : c;
+}
+
 static bool ascii_ieq(const char *a, size_t a_len, const char *b) {
-  size_t b_len = strlen(b);
-  if (a_len != b_len) return false;
-  for (size_t i = 0; i < a_len; i++) {
-    if (tolower((unsigned char)a[i]) != tolower((unsigned char)b[i])) {
+  size_t i = 0;
+  for (; i < a_len && b[i] != '\0'; i++) {
+    if (ascii_lower(a[i]) != ascii_lower(b[i])) {
       return false;
     }
   }
-  return true;
+  return i == a_len && b[i] == '\0';
 }
 
 static bool ascii_iprefix(const char *a, size_t a_len, const char *prefix) {
-  size_t p_len = strlen(prefix);
-  if (a_len < p_len) return false;
-  for (size_t i = 0; i < p_len; i++) {
-    if (tolower((unsigned char)a[i]) != tolower((unsigned char)prefix[i])) {
+  for (size_t i = 0; prefix[i] != '\0'; i++) {
+    if (i >= a_len || ascii_lower(a[i]) != ascii_lower(prefix[i])) {
       return false;
     }
   }
