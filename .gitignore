@@ -1,0 +1,5 @@
+node_modules/
+grammars/email/build/
+grammars/email/target/
+grammars/email/bindings/
+.DS_Store
