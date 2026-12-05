@@ -61,7 +61,7 @@ jobs:
       - name: Validate Zed queries
         working-directory: tree-sitter-email
         run: |
-          SAMPLE="../fixtures/multipart-html-base64.eml"
+          SAMPLE="../fixtures/emails/multipart/nested_multipart.eml"
           if [ ! -f "$SAMPLE" ]; then
             SAMPLE="$(find ../fixtures -type f \( -name '*.eml' -o -name '*.mbox' \) | head -n 1)"
           fi

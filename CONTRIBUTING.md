@@ -33,13 +33,13 @@ After editing `tree-sitter-email/grammar.js`, `tree-sitter-email/src/scanner.c`,
    ```
 2. **Parse all fixtures cleanly**:
    ```bash
-   ./node_modules/.bin/tree-sitter parse --quiet ../fixtures/*.eml ../fixtures/*.mbox
+   ./node_modules/.bin/tree-sitter parse --quiet ../fixtures/emails/*/*
    ```
 3. **Validate Zed queries**:
    ```bash
-   ./node_modules/.bin/tree-sitter query ../languages/email/highlights.scm ../fixtures/multipart-html-base64.eml > /dev/null
-   ./node_modules/.bin/tree-sitter query ../languages/email/injections.scm ../fixtures/multipart-html-base64.eml
-   ./node_modules/.bin/tree-sitter query ../languages/email/folds.scm ../fixtures/multipart-html-base64.eml > /dev/null
+   ./node_modules/.bin/tree-sitter query ../languages/email/highlights.scm ../fixtures/emails/multipart/nested_multipart.eml > /dev/null
+   ./node_modules/.bin/tree-sitter query ../languages/email/injections.scm ../fixtures/emails/multipart/nested_multipart.eml
+   ./node_modules/.bin/tree-sitter query ../languages/email/folds.scm ../fixtures/emails/multipart/nested_multipart.eml > /dev/null
    ```
 4. **Verify in Zed**: Commit grammar changes, update `[grammars.email].rev` in `extension.toml`, click **Rebuild** in Zed's Extensions panel, open `fixtures/` across light and dark themes, and check `zed: open log` for zero grammar/query errors.
 

@@ -26,8 +26,8 @@ The project is currently in **Phase 1 (Proof of Concept)** (see `ROADMAP.md` and
 - **Wasm scanner compatibility**: Zed compiles `tree-sitter-email/src/scanner.c` to WebAssembly via `wasi-sdk`. Avoid non-exported libc imports such as `<ctype.h>` (`tolower`, `isalpha`, etc.) — use pure ASCII helpers and standard headers (`<stdbool.h>`, `<stdint.h>`, `<stdlib.h>`, `<string.h>`).
 - **Required checks after grammar or query edits**:
   1. `cd tree-sitter-email && ./node_modules/.bin/tree-sitter generate && ./node_modules/.bin/tree-sitter test`
-  2. Parse fixtures with zero errors: `./node_modules/.bin/tree-sitter parse --quiet ../fixtures/*`
-  3. Validate queries: `./node_modules/.bin/tree-sitter query ../languages/email/highlights.scm ../fixtures/multipart-html-base64.eml` (and `injections.scm`, `folds.scm`).
+  2. Parse fixtures with zero errors: `./node_modules/.bin/tree-sitter parse --quiet ../fixtures/emails/*/*`
+  3. Validate queries: `./node_modules/.bin/tree-sitter query ../languages/email/highlights.scm ../fixtures/emails/multipart/nested_multipart.eml` (and `injections.scm`, `folds.scm`).
   4. Commit generated `src/` files and update `[grammars.email].rev` in `extension.toml` before testing via Zed's **Install Dev Extension** / **Rebuild**.
 
 ## Pull Request & Contribution Rules

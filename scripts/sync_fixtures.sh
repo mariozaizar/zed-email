@@ -24,7 +24,7 @@ else
   TAG="$(
     curl -fsSL \
       -H "Accept: application/vnd.github+json" \
-      "${CURL_AUTH_ARGS[@]}" \
+      "${CURL_AUTH_ARGS[@]+"${CURL_AUTH_ARGS[@]}"}" \
       "https://api.github.com/repos/${UPSTREAM_REPO}/releases/latest" \
     | python3 -c 'import json, sys; print(json.load(sys.stdin)["tag_name"])'
   )"
@@ -42,8 +42,8 @@ TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 echo "Downloading ${UPSTREAM_REPO}@${TAG} release archive and checksums..."
-curl -fsSL "${CURL_AUTH_ARGS[@]}" -o "${TMP_DIR}/${ARCHIVE}" "${BASE_URL}/${ARCHIVE}"
-curl -fsSL "${CURL_AUTH_ARGS[@]}" -o "${TMP_DIR}/SHA256SUMS.txt" "${BASE_URL}/SHA256SUMS.txt"
+curl -fsSL ${CURL_AUTH_ARGS[@]+"${CURL_AUTH_ARGS[@]}"} -o "${TMP_DIR}/${ARCHIVE}" "${BASE_URL}/${ARCHIVE}"
+curl -fsSL ${CURL_AUTH_ARGS[@]+"${CURL_AUTH_ARGS[@]}"} -o "${TMP_DIR}/SHA256SUMS.txt" "${BASE_URL}/SHA256SUMS.txt"
 
 echo "Verifying SHA-256 checksum..."
 (

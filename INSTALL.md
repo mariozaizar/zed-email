@@ -34,7 +34,7 @@ You can install and test `zed-email` locally right now using Zed's **Install Dev
    path = "tree-sitter-email"
    ```
 3. In Zed, open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) → run **`zed: extensions`** → click **Install Dev Extension** → select the `zed-email` directory.
-4. Open any sample file in `fixtures/` (such as `fixtures/multipart-html-base64.eml`) to verify `Email` language detection, syntax highlighting, folding, and HTML injection.
+4. Open any sample file in `fixtures/emails/` (such as `fixtures/emails/multipart/nested_multipart.eml`) to verify `Email` language detection, syntax highlighting, folding, and HTML injection.
 
 ### Updating After Grammar Changes
 
