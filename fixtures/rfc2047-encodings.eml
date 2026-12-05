@@ -1,0 +1,14 @@
+From: =?UTF-8?B?TWFyaW8gWmFpemFy?= <mario@example.com>
+To: =?UTF-8?Q?Jos=C3=A9_Garc=C3=ADa?= <jose@example.org>
+Date: Sat, 05 Dec 2026 14:25:00 -0800
+Message-ID: <20261205142500.rfc2047@example.com>
+MIME-Version: 1.0
+Subject: =?UTF-8?Q?Caf=C3=A9_&_Croissant?= —
+  =?windows-1251?B?0J/RgNC40LLQtdGCLCDQvNC40YAh?=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Testing RFC 2047 encoded-words in headers (UTF-8 B, UTF-8 Q, Windows-1251 B)
+and Quoted-Printable soft line breaks:
+This is a very long line that wraps cleanly using a soft line break =
+right here in the middle of the sentence (=3D equals sign).

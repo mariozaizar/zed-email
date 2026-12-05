@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.0.1] - 2026-12-05
 
-### Changed
+### Added
 
-TBD
+- **Project Documentation & Community Standards**: Added `README.md`, `ROADMAP.md`, `TODO.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `ACCESSIBILITY.md`, `RELEASE.md`, `FEATURES.md`, `INSTALL.md`, `LICENSE.md` (MIT), and `.github/social.png`.
+- **Zed Extension Manifest & Language Config**: Added `extension.toml` and `languages/email/config.toml` registering the `Email` language for `.eml`, `.mbox`, `.mbx`, and `.msg` files.
+- **Tree-sitter Email Grammar (`tree-sitter-email/`)**: Implemented an isolated, linear-time Tree-sitter grammar and Wasm-compatible external scanner (`src/scanner.c`) supporting RFC 5322 headers (including folded multiline headers), email addresses, RFC 2047 encoded-words (`B`/`Q`), nested MIME multiparts, `text/plain`, `text/html`, Base64, Quoted-Printable, and multi-message MBOX files, verified by 9 corpus tests.
+- **Zed Queries (`languages/email/`)**: Added `highlights.scm`, `injections.scm` (embedded HTML highlighting for `text/html` MIME parts), and `folds.scm` (folding for headers, MIME parts, HTML, and Base64 bodies).
+- **Test Fixtures (`fixtures/`)**: Added sample `.eml` and `.mbox` fixtures (`basic.eml`, `multipart-html-base64.eml`, `rfc2047-encodings.eml`, `sample.mbox`).
+
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/mariozaizar/zed-email/releases/tag/v0.0.1
