@@ -33,8 +33,8 @@ module.exports = grammar({
     $.rfc822_body,
     $.delivery_status_body,
     $.base64_body,
-    $.quoted_printable_body,
-    $.plain_body,
+    $._qp_line_start,
+    $._plain_line_start,
     $._mbox_from_marker,
   ],
 
@@ -77,6 +77,7 @@ module.exports = grammar({
     header: $ => choice(
       $.content_type_header,
       $.transfer_encoding_header,
+      $.received_header,
       $.address_header,
       $.subject_header,
       $.date_header,
@@ -126,6 +127,31 @@ module.exports = grammar({
       optional(/[ \t]+/),
       $._newline,
     ),
+
+    // Received: from host (comment) by host with ESMTPS id ... for <addr>; timestamp
+    received_header: $ => seq(
+      field('name', alias(choice('Received', 'received', 'RECEIVED'), $.header_name)),
+      ':',
+      optional(repeat1(choice(
+        $._fws,
+        $.received_keyword,
+        $.header_comment,
+        $.angle_address,
+        $.ip_address,
+        $.url,
+        $.email_address,
+        alias(/[^;()<\[\]\r\n \t]+/, $.header_text),
+        alias(/[()\[\]]/, $.header_text),
+      ))),
+      optional(seq(
+        ';',
+        optional($._fws),
+        optional(field('timestamp', alias(/[^\r\n]+(\r?\n[ \t]+[^\r\n]+)*/, $.date_value))),
+      )),
+      $._newline,
+    ),
+
+    received_keyword: () => choice('from', 'by', 'via', 'with', 'id', 'for', 'FROM', 'BY', 'VIA', 'WITH', 'ID', 'FOR'),
 
     // Address headers: From, To, Cc, Bcc, Reply-To, Sender, Return-Path, Delivered-To
     address_header: $ => seq(
@@ -227,11 +253,29 @@ module.exports = grammar({
     unstructured_value: $ => repeat1(choice(
       $._fws,
       $.encoded_word,
+      $.header_comment,
+      $.url,
+      $.ip_address,
       $.angle_address,
       $.email_address,
       $.quoted_string,
-      alias(/[^<="\r\n \t]+|=/, $.header_text),
+      alias(/[^<="()\[\]\r\n \t]+|[=()\[\]]/, $.header_text),
     )),
+
+    // RFC 5322 header comment: (text ...), supporting folded lines and escaped chars
+    header_comment: () => token(prec(2, /\(([^()\\\r\n]|\\.|(\r?\n[ \t]))*\)/)),
+
+    // URLs: http://, https://, mailto:
+    url: () => token(prec(3, /(https?:\/\/|mailto:)[^\s<>()"'\r\n]+/)),
+
+    // IPv4 and IPv6 addresses (bare, bracketed, or RFC 5321 [IPv6:...] literals)
+    ip_address: () => token(prec(3, choice(
+      /\[([Ii][Pp][Vv]6:)?(([0-9A-Fa-f]{1,4}:){3,7}[0-9A-Fa-f]{1,4}|([0-9A-Fa-f]{1,4}:)*:[0-9A-Fa-f:.]+)(%[A-Za-z0-9._-]+)?\]/,
+      /\[[0-9]{1,3}(\.[0-9]{1,3}){3}\]/,
+      /([0-9A-Fa-f]{1,4}:){3,7}[0-9A-Fa-f]{1,4}/,
+      /([0-9A-Fa-f]{1,4}:)*:[0-9A-Fa-f:.]+(%[A-Za-z0-9._-]+)?/,
+      /[0-9]{1,3}(\.[0-9]{1,3}){3}/,
+    ))),
 
     // RFC 2047 Encoded-Word (with optional RFC 2231 *language tag): =?charset[*lang]?B|Q?encoded-text?=
     encoded_word: $ => seq(
@@ -287,5 +331,61 @@ module.exports = grammar({
         optional($.body),
       )),
     ),
+
+    // Quoted-Printable body with =XX escapes and = soft line breaks
+    quoted_printable_body: $ => repeat1($._qp_line),
+
+    _qp_line: $ => seq(
+      $._qp_line_start,
+      choice(
+        seq(
+          repeat(choice(
+            $.qp_escape,
+            /[^=\r\n]+/,
+            '=',
+          )),
+          choice($.qp_soft_break, $._newline),
+        ),
+        repeat1(choice(
+          $.qp_escape,
+          /[^=\r\n]+/,
+          '=',
+        )),
+      ),
+    ),
+
+    qp_escape: () => token(prec(2, /=[0-9A-Fa-f]{2}/)),
+    qp_soft_break: () => token(prec(3, /=[ \t]*\r?\n/)),
+
+    // Plain-text body with reply-quoted lines (> ...), URLs, IPs, and email addresses
+    plain_body: $ => repeat1($._plain_line),
+
+    _plain_line: $ => seq(
+      $._plain_line_start,
+      choice(
+        $.quoted_line,
+        seq(
+          repeat(choice(
+            $.url,
+            $.ip_address,
+            $.email_address,
+            /[^\r\n \t()<>]+/,
+            /[()<>]/,
+            /[ \t]+/,
+          )),
+          $._newline,
+        ),
+        repeat1(choice(
+          $.url,
+          $.ip_address,
+          $.email_address,
+          /[^\r\n \t()<>]+/,
+          /[()<>]/,
+          /[ \t]+/,
+        )),
+      ),
+    ),
+
+    quoted_line: () => token(prec(2, /[ \t]*>[^\r\n]*(\r?\n)?/)),
   },
 });
