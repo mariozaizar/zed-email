@@ -1,22 +1,28 @@
 # Release Process
 
-This package follows [Semantic Versioning (SemVer)](https://semver.org/). Releases are tagged and published automatically to GitHub Releases and distributed to Sublime Text users via [Package Control](https://packagecontrol.io).
+This extension follows [Semantic Versioning (SemVer)](https://semver.org/). Releases are tagged and published to GitHub Releases and (starting in Phase 3) distributed to Zed users via the official [Zed Extensions Registry](https://github.com/zed-industries/extensions).
 
 ## External Pull Requests
 
 1. **Merge Cleanly**: Review and merge external PRs directly into `master` without asking contributors to edit `CHANGELOG.md` or version files.
-2. **Curate the Release**: Follow up with a release preparation PR that updates `CHANGELOG.md` (with contributor credit) and adds an upgrade message if needed.
+2. **Curate the Release**: Follow up with a release preparation PR that bumps `version` in `extension.toml` and updates `CHANGELOG.md` (with contributor credit).
 
 ## Pre-Release Checklist
 
-1. **Update `CHANGELOG.md`**: Move unreleased entries into a new `## [X.Y.Z] - YYYY-MM-DD` section and update the comparison links at the bottom.
-2. **Add an Upgrade Message *(Optional)***: For major releases or breaking changes, add a plain-text summary in `messages/<version>.txt` and map it in `messages.json`.
-3. **Verify Checks**: Confirm all CI workflows pass and test locally in Sublime Text (`./scripts/link_sublime.sh`).
-4. **Merge to `master`**: Merging the PR triggers the release automatically.
+1. **Update `extension.toml`**:
+   - Bump `version = "X.Y.Z"`.
+   - Confirm `[grammars.email].repository` points to the public GitHub repository URL (never a local `file://` path) and `rev` points to a pushed commit SHA.
+2. **Update `CHANGELOG.md`**: Move unreleased entries into a new `## [X.Y.Z] - YYYY-MM-DD` section and update the comparison links at the bottom.
+3. **Verify Checks**:
+   - Run `tree-sitter test` and `tree-sitter parse --quiet` against `fixtures/`.
+   - Validate `languages/email/*.scm` queries with `tree-sitter query`.
+   - Rebuild and test the dev extension locally in Zed and check `zed: open log` for zero errors.
+4. **Merge to `master`**: Merging the PR triggers the release workflow (once CI automation is configured in Phase 3).
+5. **Update Zed Extensions Registry *(Phase 3+)*:** Open a PR in `zed-industries/extensions` updating the `zed-email` submodule commit and `extensions.toml` version.
 
-## Automated Release
+## Automated Release *(Planned — Phase 3)*
 
-When a PR introducing a new version heading in `CHANGELOG.md` is merged into `master`, GitHub Actions automatically:
+When a PR introducing a new version heading in `CHANGELOG.md` is merged into `master`, GitHub Actions (`.github/workflows/release.yml`) automatically:
 
 - Detects the new version and confirms no matching tag exists yet.
 - Extracts the release notes for that version from `CHANGELOG.md`.

@@ -11,7 +11,7 @@ This document outlines the long-term vision for building a modern, **editor-agno
 
 ## Architecture Vision
 
-Instead of maintaining separate regex grammars and editor-specific plugins (as required for Atom/Pulsar in [`language-eml`](https://github.com/mariozaizar/language-eml) and Sublime Text in [`zed-email`](https://github.com/mariozaizar/zed-email)), the core logic is decoupled into reusable, standard-compliant building blocks:
+Instead of maintaining separate regex grammars and editor-specific plugins (as required for Atom/Pulsar in [`language-eml`](https://github.com/mariozaizar/language-eml) and Sublime Text 4 in [`email.sublime-syntax`](https://github.com/mariozaizar/email.sublime-syntax)), the core logic is decoupled into reusable, standard-compliant building blocks:
 
 ```mermaid
 flowchart TD

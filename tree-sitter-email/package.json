@@ -1,0 +1,19 @@
+{
+  "name": "tree-sitter-email",
+  "version": "0.0.1",
+  "description": "Tree-sitter grammar for RFC 5322 / MIME email messages (.eml, .mbox, .mbx, .msg)",
+  "license": "MIT",
+  "author": "Mario Zaizar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mariozaizar/zed-email.git",
+    "directory": "tree-sitter-email"
+  },
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.24.7"
+  }
+}
