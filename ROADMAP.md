@@ -1,23 +1,23 @@
 # Email Editor Ecosystem Roadmap
 
-This document outlines the long-term vision for building a modern, **editor-agnostic email development & inspection ecosystem** based on open standards (**Tree-sitter** and **LSP**), starting with **`zed-email`** as the initial proof of concept.
+This document outlines the vision for building a modern, **editor-agnostic email development & inspection ecosystem** based on open standards (**Tree-sitter** and **LSP**), maturing first inside the **`zed-email`** monorepo before extracting shared components.
 
 ## Standards & Scope
 
-- **RFC 5322**: Internet Message Format (headers, folding, addresses, dates, Message-IDs)
-- **RFC 2045–2049**: Multipurpose Internet Mail Extensions (MIME boundaries, multipart bodies, encodings)
-- **RFC 2047**: Non-ASCII Header Encoded-Words (`=?charset?encoding?encoded-text?=`)
-- **Target Formats**: `.eml`, `.mbox`, `.mbx`, `.msg` (raw RFC 5322 / MIME text)
+- **RFC 5322**: Internet Message Format (headers, folding, addresses, dates, Message-IDs, `Received:` delivery traces)
+- **RFC 2045–2049**: Multipurpose Internet Mail Extensions (MIME boundaries, multipart bodies, encodings, embedded formats)
+- **RFC 2047 / RFC 2231**: Non-ASCII Header Encoded-Words (`=?charset[*lang]?encoding?encoded-text?=`)
+- **Target Formats**: `.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg` (raw RFC 5322 / MIME text)
 
 ## Architecture Vision
 
-Instead of maintaining separate regex grammars and editor-specific plugins (as required for Atom/Pulsar in [`language-eml`](https://github.com/mariozaizar/language-eml) and Sublime Text 4 in [`email.sublime-syntax`](https://github.com/mariozaizar/email.sublime-syntax)), the core logic is decoupled into reusable, standard-compliant building blocks:
+Instead of maintaining separate regex grammars and editor-specific plugins (as required for Atom/Pulsar in [`language-eml`](https://github.com/mariozaizar/language-eml) and Sublime Text 4 in [`email.sublime-syntax`](https://github.com/mariozaizar/email.sublime-syntax)), the core logic is cleanly isolated inside `zed-email` (`tree-sitter-email/` + future `email-ls/`) so it can later be extracted into standalone repositories without friction:
 
 ```mermaid
 flowchart TD
     subgraph Core["Editor-Agnostic Core"]
         TS["tree-sitter-email<br/>(Grammar + Corpus Tests)"]
-        LSP["email-ls<br/>(LSP Server: Decoders, Diagnostics, Completions)"]
+        LSP["email-ls<br/>(LSP Server: Decoders, Export, Diagnostics)"]
     end
 
     subgraph Editors["Thin Editor Integrations"]
@@ -41,44 +41,34 @@ flowchart TD
 
 ## Phased Milestones
 
-### Phase 1: `zed-email` Proof of Concept *(Current)*
-Validate Tree-sitter-based email parsing and highlighting directly in Zed before splitting repositories.
-- Basic `extension.toml` and `languages/email/config.toml` setup
-- Prototype Tree-sitter grammar covering headers, email addresses, RFC 2047 encoded-words, and MIME boundaries
-- Syntax highlighting (`highlights.scm`) and embedded language injections (`injections.scm` for HTML/CSS/text MIME parts)
-- Test locally via Zed's **Install Dev Extension** using real `.eml` / `.mbox` fixtures
+### Phase 1: `zed-email` Proof of Concept *(Completed — `v0.0.1`)*
+Validate Tree-sitter-based email parsing and highlighting directly in Zed.
+- `extension.toml` and `languages/email/config.toml` setup
+- Isolated `tree-sitter-email/` grammar + Wasm-safe C external scanner covering RFC 5322 headers, addresses, RFC 2047/2231 encoded-words, nested MIME multiparts, HTML, Base64, Quoted-Printable, and MBOX
+- Syntax highlighting (`highlights.scm`), HTML injection (`injections.scm`), and code folding (`folds.scm`)
+- Verified locally via Zed's **Install Dev Extension** and synced 31 fixtures from `mariozaizar/emails`
 
-### Phase 2: Standalone `tree-sitter-email` Grammar
+### Phase 2: Full Syntax & Navigation Parity *(Current — MVP)*
+Reach syntax, embedded-language, and navigation parity with `email.sublime-syntax` inside the monorepo:
+- **Embedded Formats & Navigation**: `.mboxz` support, `> ` reply-quote comment toggling, `outline.scm` (`Cmd+Shift+O` navigation for messages, headers, and MIME parts), and embedded language injections (`text/x-amp-html`, XML, Diff/Patch, JSON, `message/rfc822`, `message/delivery-status`)
+- **Rich Headers & Traces**: Structured `Received:` delivery trace parsing, authentication headers (`DKIM`, `SPF`, `ARC`), custom `X-*` headers, URLs, IPv4/IPv6, RFC 5322 `(comments)`, Quoted-Printable escape highlighting (`=XX` / soft breaks), and reply-quoted lines (`> ...`)
+- **Stress & Pathological Testing**: Multi-MB Base64 payloads, deep (>8) multipart nesting, unclosed boundaries, and mixed CRLF/LF
 
-Extract the prototype grammar into its own dedicated repository (`mariozaizar/tree-sitter-email`) so any editor or tool can consume it.
-- Full RFC 5322 & MIME multipart grammar with comprehensive `test/corpus/` suite
-- Performance & pathological input testing (linear-time parsing on huge Base64/MIME payloads)
-- Publish bindings (Node.js, Rust, Python, Wasm) and register with `zed-email` via `[grammars.email]`
-- Add query packs (`highlights.scm`, `injections.scm`, `folds.scm`, `outline.scm`) for folding MIME parts and navigating headers
-
-### Phase 3: `zed-email` Public Release
-
-Publish `zed-email` to the official Zed Extensions Marketplace.
-- Finalize `extension.toml`, license, README, and screenshots
+### Phase 3: `zed-email` Marketplace Release (MVP)
+Publish `zed-email` to the official Zed Extensions Marketplace as soon as Phase 2 (full syntax & navigation MVP) is complete:
+- Finalize `extension.toml`, README, screenshots, and CI release verification
 - Submit PR adding `zed-email` as a submodule to `zed-industries/extensions`
-- Set up CI for grammar validation and release automation
 
-### Phase 4: `email-ls` (Editor-Agnostic Language Server)
-
-Build a lightweight LSP server (Rust or Node.js) to bring interactive toolkit features to Zed and every other LSP-capable editor.
+### Phase 4: Core Commands (`email-ls` LSP)
+Add an editor-agnostic `email-ls` language server (initially in-repo, wired into `zed-email` via `zed_extension_api`) delivering interactive decoding and export commands:
 - **Code Actions (`Cmd+.` / `Ctrl+.`)**:
-  - Base64 encode / decode (with charset support, e.g., UTF-8, Windows-1251)
-  - Quoted-Printable encode / decode
-  - RFC 2047 Encoded-Words decode
-- **Diagnostics**: Missing required headers (`From`, `Date`), malformed MIME boundaries, invalid RFC 2047 tokens, line-length warnings (RFC 5322 998-char limit)
-- **Completions & Hover**: Standard header names (`Content-Type`, `DKIM-Signature`, `MIME-Version`, etc.) with RFC documentation on hover
-- **Document Symbols**: Outline view of headers and MIME parts
-- Wire `email-ls` into `zed-email` via Rust (`zed_extension_api`) with automatic binary download
+  - Decode Base64 in place (with binary safeguards)
+  - Decode RFC 2047 Encoded-Words in place (Unicode)
+  - Decode Quoted-Printable in place (charset-aware)
+  - Export Attachment to File
 
-### Phase 5: Broader Ecosystem Adoption
-
-Leverage `tree-sitter-email` and `email-ls` beyond Zed.
-- **Neovim / Helix / Emacs**: Contribute grammar registration and query files
-- **Pulsar**: Evaluate upgrading `language-eml` to modern Tree-sitter mode using `tree-sitter-email`
-- **VS Code / Sublime Text**: Thin LSP client configuration pointing to `email-ls`
-- **HTML Preview (Future)**: Adopt Zed custom UI/WebView APIs if/when Zed adds extension UI support, or provide an LSP/CLI command to preview HTML parts in the system browser
+### Phase 5: Advanced Interactive Features & Ecosystem Extraction
+Expand beyond the core commands and extract shared components for other editors:
+- **Hover Previews & Rich LSP**: Base64 text preview (first 50 lines), timestamp local + UTC conversion, Base64 image metadata/previews, RFC header hover docs, diagnostics (missing `From`/`Date`, 998-char line limits), completions, and cross-file `Message-ID` workspace symbols (`Cmd+T`)
+- **Standalone Extraction**: Extract `tree-sitter-email` (with Node.js, Rust, Python, Wasm bindings) and `email-ls` into standalone repositories
+- **Broader Ecosystem Adoption**: Support Neovim, Helix, Emacs, Pulsar (`language-eml`), VS Code, and Sublime Text

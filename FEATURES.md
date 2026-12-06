@@ -5,7 +5,7 @@ This guide documents the currently implemented Phase 1 capabilities of `zed-emai
 ## Supported File Formats
 
 - `.eml` — Raw RFC 5322 / MIME email messages
-- `.mbox`, `.mbx` — Multi-message Unix MBOX archives (`From ` envelope separators)
+- `.mbox`, `.mbx`, `.mboxz` — Multi-message Unix & Mozilla MBOX archives (`From ` envelope separators)
 - `.msg` — Raw RFC 5322 text messages
 - Extensionless files matching `first_line_pattern` (e.g., Maildir files starting with `From ` or standard headers such as `Return-Path:`, `Delivered-To:`, `Received:`, `MIME-Version:`, `Message-ID:`)
 
@@ -21,15 +21,17 @@ This guide documents the currently implemented Phase 1 capabilities of `zed-emai
 
 ## Embedded Language Injections (`injections.scm`)
 
-- **`text/html` MIME Parts**: Automatically injects Zed's built-in `html` grammar (including embedded `<style>` CSS) into `html_body` parts, including `7bit`, `8bit`, and `quoted-printable` HTML parts, while keeping `base64` payloads untouched.
+- **`text/html` & `text/x-amp-html`**: Injects Zed's built-in `html` grammar (including embedded `<style>` CSS) into `html_body` parts (including `7bit`, `8bit`, and `quoted-printable`, while keeping `base64` untouched).
+- **XML (`text/xml`, `application/xml`, `*+xml`)**: Injects `xml` into `xml_body` parts (activates automatically when Zed's **XML** extension is installed).
+- **JSON (`application/json`, `text/json`, `*+json`)**: Injects `json` into `json_body` parts.
+- **Diff / Patch (`text/x-diff`, `text/x-patch`, `application/x-patch`)**: Injects `diff` into `diff_body` parts.
+- **Attached Emails (`message/rfc822`)**: Recursively injects `email` into `rfc822_body` parts for full header, multipart, and HTML highlighting inside forwarded emails.
 
-## Code Folding (`folds.scm`)
+## Navigation, Folding & Editing (`outline.scm`, `folds.scm`, `config.toml`)
 
-Collapse noisy sections directly from Zed's gutter or via `editor: fold`:
-- Header blocks (`header_section`)
-- Individual MIME parts (`mime_part`)
-- Embedded HTML bodies (`html_body`)
-- Base64 attachment blocks (`base64_body`)
+- **Message Outline (`Cmd+Shift+O`)**: Jump directly to MBOX message envelopes, `Message-ID`/`Content-ID`, `multipart/*` containers, and MIME parts.
+- **Code Folding**: Collapse header blocks (`header_section`), individual MIME parts (`mime_part`), and body blocks (`base64_body`, `html_body`, `xml_body`, `json_body`, `diff_body`, `calendar_body`, `rfc822_body`, `delivery_status_body`).
+- **Reply-Quote Comment Toggling (`Cmd+/`)**: Toggle `> ` reply quoting directly via `line_comments = ["> "]`.
 
 ## Performance & Safety
 
@@ -38,6 +40,7 @@ Collapse noisy sections directly from Zed's gutter or via `editor: fold`:
 ## Planned Features
 
 See [ROADMAP.md](ROADMAP.md) for future milestones:
-- **Phase 2**: Standalone `tree-sitter-email` repository with Node.js, Rust, Python, and Wasm bindings plus `outline.scm`.
-- **Phase 3**: Public release on the official Zed Extensions Marketplace.
-- **Phase 4 (`email-ls` LSP)**: Base64 / Quoted-Printable / RFC 2047 decode & encode code actions, header diagnostics (missing required headers, RFC 5322 998-char line limits), completions, hover RFC documentation, and document symbols.
+- **Phase 2 (Remaining MVP)**: Structured `Received:` delivery traces, auth/`X-*` headers, URLs/IPs, `(comments)`, Quoted-Printable escape highlighting, reply quotes, and stress/pathological tests.
+- **Phase 3 (MVP Release)**: Public release on the official Zed Extensions Marketplace (`zed-industries/extensions`).
+- **Phase 4 (`email-ls` LSP)**: Base64, RFC 2047, and Quoted-Printable decode code actions plus Export Attachment to File.
+- **Phase 5**: Hover previews (Base64 text, timestamps, image metadata, RFC docs), diagnostics, completions, cross-file `Message-ID` lookup, and standalone `tree-sitter-email` / `email-ls` extraction.

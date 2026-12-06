@@ -1,7 +1,7 @@
 name = "Email"
 grammar = "email"
-path_suffixes = ["eml", "mbox", "mbx", "msg"]
+path_suffixes = ["eml", "mbox", "mbx", "mboxz", "msg"]
 first_line_pattern = "^(From \\S+|(Return-Path|Delivered-To|Received|MIME-Version|Message-ID|From|To|Subject|Date):)"
-line_comments = []
+line_comments = ["> "]
 tab_size = 2
 hard_tabs = false

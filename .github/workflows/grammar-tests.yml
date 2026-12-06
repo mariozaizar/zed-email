@@ -68,3 +68,4 @@ jobs:
           ./node_modules/.bin/tree-sitter query ../languages/email/highlights.scm "$SAMPLE" > /dev/null
           ./node_modules/.bin/tree-sitter query ../languages/email/injections.scm "$SAMPLE" > /dev/null
           ./node_modules/.bin/tree-sitter query ../languages/email/folds.scm "$SAMPLE" > /dev/null
+          ./node_modules/.bin/tree-sitter query ../languages/email/outline.scm "$SAMPLE" > /dev/null
