@@ -1,6 +1,6 @@
 id = "email"
 name = "Email"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Mario Zaizar"]
 description = "Email support for Zed (EML, MBOX, MBX, MSG, MIME, RFC 5322)"
@@ -8,5 +8,5 @@ repository = "https://github.com/mariozaizar/zed-email"
 
 [grammars.email]
 repository = "https://github.com/mariozaizar/zed-email"
-rev = "1f3ff6589fd17a1f2647e459bac2fd7208708292"
+rev = "dc73c477641bdc2bf0429a6a14fe84afc85f676f"
 path = "tree-sitter-email"
