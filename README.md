@@ -1,10 +1,8 @@
 # zed-email
 
-Rich email file support (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) for the [Zed](https://zed.dev) text editor, built on **Tree-sitter** and open email standards (**RFC 5322**, **RFC 2045–2049 MIME**, and **RFC 2047 Encoded-Words**).
+Feature-rich email support for the [Zed](https://zed.dev) text editor, built on **Tree-sitter** and open email standards.
 
 ![zed-email preview](.github/social.png)
-
-> **Status**: Phase 1 Proof of Concept (`0.0.1`) — working locally via Zed's **Install Dev Extension**. See [ROADMAP.md](ROADMAP.md) for upcoming milestones (standalone `tree-sitter-email`, Zed Marketplace release, and `email-ls` LSP).
 
 ## Highlights
 
@@ -16,9 +14,14 @@ Rich email file support (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) for the [Zed
 
 See **[FEATURES.md](FEATURES.md)** for the complete feature guide and planned capabilities.
 
+## Screenshots
+
+![zed-email dark-mode preview](.github/zed-dark-demo.png)
+![zed-email light-mode preview](.github/zed-light-demo.png)
+
 ## Installation
 
-During Phase 1 (pre-Marketplace), install `zed-email` locally as a Zed Dev Extension:
+During pre-Marketplace phase, install `zed-email` locally as a Zed Dev Extension:
 
 1. Clone this repository:
    ```bash
@@ -32,15 +35,25 @@ For prerequisites, grammar tooling, and local development details, see **[INSTAL
 
 - **Why Tree-sitter instead of TextMate/Sublime regex grammars?**
   Tree-sitter parses incrementally in linear time ($O(n)$) without catastrophic regex backtracking (ReDoS), even on huge Base64 attachments or malformed MIME payloads.
-- **Why did an untitled buffer with `From: ...` detect as YAML?**
-  Zed uses its built-in heuristic detector for unsaved untitled buffers (which maps `Key: value` lines to YAML). `first_line_pattern` in `languages/email/config.toml` applies when opening saved files without an extension (such as Maildir files).
 - **Will there be Base64/Quoted-Printable/RFC 2047 decoding and diagnostics?**
-  Yes — interactive decoding code actions, diagnostics, hover docs, and completions are planned in Phase 4 via an editor-agnostic `email-ls` language server. See [ROADMAP.md](ROADMAP.md).
+  Yes — interactive decoding code actions, diagnostics, hover docs, and completions are planned for future phases. See [ROADMAP.md](ROADMAP.md).
 
 ## References
 
-- **Documentation**: [FEATURES.md](FEATURES.md) · [INSTALL.md](INSTALL.md) · [ROADMAP.md](ROADMAP.md) · [TODO.md](TODO.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Community & Policies**: [ACCESSIBILITY.md](ACCESSIBILITY.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [LICENSE.md](LICENSE.md)
-- **Sibling Packages**: [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax) *(Sublime Text 4 & `bat`)* · [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage) *(Sublime Text 3 & TextMate 2)* · [language-eml](https://github.com/mariozaizar/language-eml) *(Pulsar)*
-- **Test Fixtures**: [emails](https://github.com/mariozaizar/emails) *(synced from release archives into [`fixtures/emails/`](fixtures/emails/) via `scripts/sync_fixtures.sh`)*
+- **Documentation**:
+  - [FEATURES.md](FEATURES.md)
+  - [INSTALL.md](INSTALL.md)
+  - [ROADMAP.md](ROADMAP.md)
+  - [TODO.md](TODO.md)
+  - [CHANGELOG.md](CHANGELOG.md)
+  - [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Community & Policies**:
+  - [ACCESSIBILITY.md](ACCESSIBILITY.md)
+  - [SECURITY.md](SECURITY.md)
+  - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+  - [LICENSE.md](LICENSE.md)
+- **Sibling Packages**:
+  - [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax) *(Sublime Text 4 & `bat`)*
+  - [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage) *(Sublime Text 3 & TextMate 2)*
+  - [language-eml](https://github.com/mariozaizar/language-eml) *(Pulsar & Atom)*
 - **Created by**: [@mariozaizar](https://about.me/mariozaizar)
