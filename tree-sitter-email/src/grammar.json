@@ -1157,6 +1157,30 @@
         },
         {
           "type": "SYMBOL",
+          "name": "xml_body"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "json_body"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "diff_body"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "calendar_body"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "rfc822_body"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "delivery_status_body"
+        },
+        {
+          "type": "SYMBOL",
           "name": "base64_body"
         },
         {
@@ -1332,6 +1356,30 @@
     {
       "type": "SYMBOL",
       "name": "html_body"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "xml_body"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "json_body"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "diff_body"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "calendar_body"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "rfc822_body"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "delivery_status_body"
     },
     {
       "type": "SYMBOL",

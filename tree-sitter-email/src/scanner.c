@@ -15,6 +15,12 @@ enum TokenType {
   PREAMBLE,
   EPILOGUE,
   HTML_BODY,
+  XML_BODY,
+  JSON_BODY,
+  DIFF_BODY,
+  CALENDAR_BODY,
+  RFC822_BODY,
+  DELIVERY_STATUS_BODY,
   BASE64_BODY,
   QUOTED_PRINTABLE_BODY,
   PLAIN_BODY,
@@ -26,6 +32,12 @@ enum ContentTypeKind {
   CT_HTML = 1,
   CT_MULTIPART = 2,
   CT_OTHER = 3,
+  CT_XML = 4,
+  CT_JSON = 5,
+  CT_DIFF = 6,
+  CT_CALENDAR = 7,
+  CT_RFC822 = 8,
+  CT_DELIVERY_STATUS = 9,
 };
 
 enum TransferEncodingKind {
@@ -144,6 +156,19 @@ static bool ascii_iprefix(const char *a, size_t a_len, const char *prefix) {
   return true;
 }
 
+static bool ascii_isuffix(const char *a, size_t a_len, const char *suffix) {
+  size_t s_len = 0;
+  while (suffix[s_len] != '\0') s_len++;
+  if (a_len < s_len) return false;
+  size_t offset = a_len - s_len;
+  for (size_t i = 0; i < s_len; i++) {
+    if (ascii_lower(a[offset + i]) != ascii_lower(suffix[i])) {
+      return false;
+    }
+  }
+  return true;
+}
+
 static void consume_line_ending(TSLexer *lexer) {
   if (lexer->lookahead == '\r') {
     advance(lexer);
@@ -240,10 +265,25 @@ static bool scan_media_type(Scanner *s, TSLexer *lexer) {
   if (len == 0) return false;
   buf[len] = '\0';
 
-  if (ascii_ieq(buf, len, "text/html")) {
+  if (ascii_ieq(buf, len, "text/html") || ascii_ieq(buf, len, "text/x-amp-html")) {
     s->part_content_type = CT_HTML;
   } else if (ascii_iprefix(buf, len, "multipart/")) {
     s->part_content_type = CT_MULTIPART;
+  } else if (ascii_ieq(buf, len, "text/xml") || ascii_ieq(buf, len, "application/xml") ||
+             ascii_isuffix(buf, len, "+xml")) {
+    s->part_content_type = CT_XML;
+  } else if (ascii_ieq(buf, len, "application/json") || ascii_ieq(buf, len, "text/json") ||
+             ascii_isuffix(buf, len, "+json")) {
+    s->part_content_type = CT_JSON;
+  } else if (ascii_ieq(buf, len, "text/x-diff") || ascii_ieq(buf, len, "text/x-patch") ||
+             ascii_ieq(buf, len, "application/x-patch")) {
+    s->part_content_type = CT_DIFF;
+  } else if (ascii_ieq(buf, len, "text/calendar")) {
+    s->part_content_type = CT_CALENDAR;
+  } else if (ascii_ieq(buf, len, "message/rfc822")) {
+    s->part_content_type = CT_RFC822;
+  } else if (ascii_ieq(buf, len, "message/delivery-status")) {
+    s->part_content_type = CT_DELIVERY_STATUS;
   } else if (ascii_iprefix(buf, len, "text/")) {
     s->part_content_type = CT_PLAIN;
   } else {
@@ -481,6 +521,24 @@ bool tree_sitter_email_external_scanner_scan(
     }
     if (valid_symbols[HTML_BODY] && s->part_content_type == CT_HTML) {
       return scan_body_block(s, lexer, HTML_BODY);
+    }
+    if (valid_symbols[XML_BODY] && s->part_content_type == CT_XML) {
+      return scan_body_block(s, lexer, XML_BODY);
+    }
+    if (valid_symbols[JSON_BODY] && s->part_content_type == CT_JSON) {
+      return scan_body_block(s, lexer, JSON_BODY);
+    }
+    if (valid_symbols[DIFF_BODY] && s->part_content_type == CT_DIFF) {
+      return scan_body_block(s, lexer, DIFF_BODY);
+    }
+    if (valid_symbols[CALENDAR_BODY] && s->part_content_type == CT_CALENDAR) {
+      return scan_body_block(s, lexer, CALENDAR_BODY);
+    }
+    if (valid_symbols[RFC822_BODY] && s->part_content_type == CT_RFC822) {
+      return scan_body_block(s, lexer, RFC822_BODY);
+    }
+    if (valid_symbols[DELIVERY_STATUS_BODY] && s->part_content_type == CT_DELIVERY_STATUS) {
+      return scan_body_block(s, lexer, DELIVERY_STATUS_BODY);
     }
     if (valid_symbols[QUOTED_PRINTABLE_BODY] && s->part_encoding == ENC_QP) {
       return scan_body_block(s, lexer, QUOTED_PRINTABLE_BODY);
