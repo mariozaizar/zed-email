@@ -1,6 +1,6 @@
 # zed-email
 
-Rich email file support (`.eml`, `.mbox`, `.mbx`, `.msg`) for the [Zed](https://zed.dev) text editor, built on **Tree-sitter** and open email standards (**RFC 5322**, **RFC 2045–2049 MIME**, and **RFC 2047 Encoded-Words**).
+Rich email file support (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) for the [Zed](https://zed.dev) text editor, built on **Tree-sitter** and open email standards (**RFC 5322**, **RFC 2045–2049 MIME**, and **RFC 2047 Encoded-Words**).
 
 ![zed-email preview](.github/social.png)
 

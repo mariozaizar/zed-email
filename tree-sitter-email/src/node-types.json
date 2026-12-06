@@ -80,7 +80,23 @@
           "named": true
         },
         {
+          "type": "calendar_body",
+          "named": true
+        },
+        {
+          "type": "delivery_status_body",
+          "named": true
+        },
+        {
+          "type": "diff_body",
+          "named": true
+        },
+        {
           "type": "html_body",
+          "named": true
+        },
+        {
+          "type": "json_body",
           "named": true
         },
         {
@@ -93,6 +109,14 @@
         },
         {
           "type": "quoted_printable_body",
+          "named": true
+        },
+        {
+          "type": "rfc822_body",
+          "named": true
+        },
+        {
+          "type": "xml_body",
           "named": true
         }
       ]
@@ -694,11 +718,23 @@
     "named": true
   },
   {
+    "type": "calendar_body",
+    "named": true
+  },
+  {
     "type": "charset",
     "named": true
   },
   {
     "type": "date_value",
+    "named": true
+  },
+  {
+    "type": "delivery_status_body",
+    "named": true
+  },
+  {
+    "type": "diff_body",
     "named": true
   },
   {
@@ -734,6 +770,10 @@
     "named": true
   },
   {
+    "type": "json_body",
+    "named": true
+  },
+  {
     "type": "media_type",
     "named": true
   },
@@ -766,7 +806,15 @@
     "named": true
   },
   {
+    "type": "rfc822_body",
+    "named": true
+  },
+  {
     "type": "timestamp",
+    "named": true
+  },
+  {
+    "type": "xml_body",
     "named": true
   }
 ]
