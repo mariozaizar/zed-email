@@ -6,6 +6,17 @@
 ; Header field names
 (header_name) @property
 
+; Authentication & security headers
+((generic_header
+  name: (header_name) @type)
+  (#match? @type "^([Dd][Kk][Ii][Mm]-[Ss][Ii][Gg][Nn][Aa][Tt][Uu][Rr][Ee]|[Dd][Oo][Mm][Aa][Ii][Nn][Kk][Ee][Yy]-[Ss][Ii][Gg][Nn][Aa][Tt][Uu][Rr][Ee]|[Aa][Uu][Tt][Hh][Ee][Nn][Tt][Ii][Cc][Aa][Tt][Ii][Oo][Nn]-[Rr][Ee][Ss][Uu][Ll][Tt][Ss]|[Aa][Rr][Cc]-[A-Za-z0-9-]+|[Rr][Ee][Cc][Ee][Ii][Vv][Ee][Dd]-[Ss][Pp][Ff])$"))
+
+; Custom X-* headers
+((generic_header
+  name: (header_name) @attribute)
+  (#match? @attribute "^[Xx]-"))
+
+; MIME structural headers (RFC 2045 / RFC 2183)
 (content_type_header
   name: (header_name) @keyword
   media_type: (media_type) @type)
@@ -13,6 +24,19 @@
 (transfer_encoding_header
   name: (header_name) @keyword
   encoding: (encoding_value) @constant)
+
+((generic_header
+  name: (header_name) @keyword)
+  (#match? @keyword "^([Mm][Ii][Mm][Ee]-[Vv][Ee][Rr][Ss][Ii][Oo][Nn]|[Cc][Oo][Nn][Tt][Ee][Nn][Tt]-[Dd][Ii][Ss][Pp][Oo][Ss][Ii][Tt][Ii][Oo][Nn]|[Cc][Oo][Nn][Tt][Ee][Nn][Tt]-[Dd][Ee][Ss][Cc][Rr][Ii][Pp][Tt][Ii][Oo][Nn])$"))
+
+((message_id_header
+  name: (header_name) @keyword)
+  (#match? @keyword "^[Cc][Oo][Nn][Tt][Ee][Nn][Tt]-[Ii][Dd]$"))
+
+(received_header
+  name: (header_name) @keyword)
+
+(received_keyword) @keyword
 
 (subject_header
   name: (header_name) @property
@@ -22,9 +46,12 @@
 (parameter_name) @attribute
 (parameter_value) @string.special
 
-; Addresses, Message-IDs, and Dates
+; Addresses, URLs, IPs, Comments, Message-IDs, and Dates
 (display_name) @string
 (email_address) @link_uri
+(url) @link_uri
+(ip_address) @number
+(header_comment) @comment
 (message_id) @string.special.symbol
 (date_value) @number
 (quoted_string) @string
@@ -44,9 +71,11 @@
 (preamble) @comment
 (epilogue) @comment
 
-; Encoded bodies
+; Encoded & plain-text bodies
 (base64_body) @constant
-(quoted_printable_body) @string.special
+(qp_escape) @string.escape
+(qp_soft_break) @punctuation.special
+(quoted_line) @comment
 
 ; Punctuation
 [

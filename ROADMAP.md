@@ -48,24 +48,24 @@ Validate Tree-sitter-based email parsing and highlighting directly in Zed.
 - Syntax highlighting (`highlights.scm`), HTML injection (`injections.scm`), and code folding (`folds.scm`)
 - Verified locally via Zed's **Install Dev Extension** and synced 31 fixtures from `mariozaizar/emails`
 
-### Phase 2: Full Syntax & Navigation Parity *(Current — MVP)*
+### Phase 2: Full Syntax & Navigation Parity *(Completed — `v0.2.0` MVP)*
 Reach syntax, embedded-language, and navigation parity with `email.sublime-syntax` inside the monorepo:
 - **Embedded Formats & Navigation**: `.mboxz` support, `> ` reply-quote comment toggling, `outline.scm` (`Cmd+Shift+O` navigation for messages, headers, and MIME parts), and embedded language injections (`text/x-amp-html`, XML, Diff/Patch, JSON, `message/rfc822`, `message/delivery-status`)
 - **Rich Headers & Traces**: Structured `Received:` delivery trace parsing, authentication headers (`DKIM`, `SPF`, `ARC`), custom `X-*` headers, URLs, IPv4/IPv6, RFC 5322 `(comments)`, Quoted-Printable escape highlighting (`=XX` / soft breaks), and reply-quoted lines (`> ...`)
-- **Stress & Pathological Testing**: Multi-MB Base64 payloads, deep (>8) multipart nesting, unclosed boundaries, and mixed CRLF/LF
 
-### Phase 3: `zed-email` Marketplace Release (MVP)
+### Phase 3: `zed-email` Marketplace Release *(Next — MVP)*
 Publish `zed-email` to the official Zed Extensions Marketplace as soon as Phase 2 (full syntax & navigation MVP) is complete:
 - Finalize `extension.toml`, README, screenshots, and CI release verification
 - Submit PR adding `zed-email` as a submodule to `zed-industries/extensions`
 
-### Phase 4: Core Commands (`email-ls` LSP)
-Add an editor-agnostic `email-ls` language server (initially in-repo, wired into `zed-email` via `zed_extension_api`) delivering interactive decoding and export commands:
+### Phase 4: Core Commands (`email-ls` LSP) & Hardening
+Add an editor-agnostic `email-ls` language server (initially in-repo, wired into `zed-email` via `zed_extension_api`) delivering interactive decoding and export commands, plus stress/pathological test hardening:
 - **Code Actions (`Cmd+.` / `Ctrl+.`)**:
   - Decode Base64 in place (with binary safeguards)
   - Decode RFC 2047 Encoded-Words in place (Unicode)
   - Decode Quoted-Printable in place (charset-aware)
   - Export Attachment to File
+- **Stress & Pathological Testing**: Multi-MB Base64 payloads, deep (>8) multipart nesting, unclosed boundaries, and mixed CRLF/LF
 
 ### Phase 5: Advanced Interactive Features & Ecosystem Extraction
 Expand beyond the core commands and extract shared components for other editors:

@@ -22,8 +22,8 @@ enum TokenType {
   RFC822_BODY,
   DELIVERY_STATUS_BODY,
   BASE64_BODY,
-  QUOTED_PRINTABLE_BODY,
-  PLAIN_BODY,
+  QP_LINE_START,
+  PLAIN_LINE_START,
   MBOX_FROM_MARKER,
 };
 
@@ -406,6 +406,31 @@ static bool scan_body_block(Scanner *s, TSLexer *lexer, enum TokenType symbol) {
   return true;
 }
 
+// Zero-width check at start of a body line: returns true if more body lines remain
+// (i.e., not EOF, not an active MIME boundary, and not a top-level MBOX "From " line).
+static bool scan_body_line_start(Scanner *s, TSLexer *lexer, enum TokenType symbol) {
+  if (is_eof(lexer)) return false;
+
+  lexer->mark_end(lexer);
+
+  if (s->boundary_depth > 0 && lexer->lookahead == '-') {
+    bool is_end = false;
+    if (match_boundary_at_bol(s, lexer, &is_end) >= 0) {
+      return false;
+    }
+  }
+
+  if (s->is_mbox && s->boundary_depth == 0 && lexer->lookahead == 'F') {
+    if (match_mbox_from_at_bol(lexer)) {
+      return false;
+    }
+  }
+
+  // mark_end remains at start of line (zero-width token)
+  lexer->result_symbol = symbol;
+  return true;
+}
+
 bool tree_sitter_email_external_scanner_scan(
   void *payload,
   TSLexer *lexer,
@@ -418,7 +443,7 @@ bool tree_sitter_email_external_scanner_scan(
                            valid_symbols[BOUNDARY_VALUE] &&
                            valid_symbols[TRANSFER_ENCODING] &&
                            valid_symbols[HTML_BODY] &&
-                           valid_symbols[PLAIN_BODY];
+                           valid_symbols[PLAIN_LINE_START];
   if (in_error_recovery) return false;
 
   // 1. Header-specific external tokens
@@ -540,11 +565,11 @@ bool tree_sitter_email_external_scanner_scan(
     if (valid_symbols[DELIVERY_STATUS_BODY] && s->part_content_type == CT_DELIVERY_STATUS) {
       return scan_body_block(s, lexer, DELIVERY_STATUS_BODY);
     }
-    if (valid_symbols[QUOTED_PRINTABLE_BODY] && s->part_encoding == ENC_QP) {
-      return scan_body_block(s, lexer, QUOTED_PRINTABLE_BODY);
+    if (valid_symbols[QP_LINE_START] && s->part_encoding == ENC_QP) {
+      return scan_body_line_start(s, lexer, QP_LINE_START);
     }
-    if (valid_symbols[PLAIN_BODY]) {
-      return scan_body_block(s, lexer, PLAIN_BODY);
+    if (valid_symbols[PLAIN_LINE_START] && s->part_encoding != ENC_QP) {
+      return scan_body_line_start(s, lexer, PLAIN_LINE_START);
     }
   }
 

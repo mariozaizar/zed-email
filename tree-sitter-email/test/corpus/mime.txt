@@ -68,7 +68,9 @@ Trailing epilogue line.
                 name: (header_name)
                 encoding: (encoding_value))))
           (body
-            (quoted_printable_body)))
+            (quoted_printable_body
+              (qp_escape)
+              (qp_escape))))
         (mime_part
           (boundary_delimiter)
           (header_section
