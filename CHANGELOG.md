@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-09
+
+### Changed
+
+- Updated `TODO.md` with a post-MVP feature parity checklist covering embedded `.ics`, header comment toggling, `email-ls` hover previews and commands, and cross-file `Message-ID` lookup ([#7](https://github.com/mariozaizar/zed-email/pull/7)).
+
 ## [0.2.0] - 2026-12-05
 
 ### Added
@@ -45,7 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/mariozaizar/zed-email/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mariozaizar/zed-email/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mariozaizar/zed-email/compare/v0.0.1...v0.1.0
 [0.0.1]: https://github.com/mariozaizar/zed-email/releases/tag/v0.0.1
