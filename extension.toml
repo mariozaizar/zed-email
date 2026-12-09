@@ -1,6 +1,6 @@
 id = "email"
 name = "Email"
-version = "0.2.0"
+version = "0.2.1"
 schema_version = 1
 authors = ["Mario Zaizar"]
 description = "Email support for Zed (EML, MBOX, MBX, MSG, MIME, RFC 5322)"
