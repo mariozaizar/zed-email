@@ -66,14 +66,15 @@ Checklist to get the initial **`zed-email`** Proof of Concept running locally in
 ## 7. Feature Parity Gaps (Post-MVP)
 - [ ] Embedded `text/calendar` (`.ics`) syntax injection when an ICS grammar is available in Zed
 - [ ] Header comment toggling (`( ... )`) in addition to `> ` reply quoting
+- [ ] Email authoring snippets (plain-text, HTML, multipart, and attachments `.eml` templates)
 - [ ] Hover previews via `email-ls` LSP:
   - [ ] Local + UTC timestamp conversion with relative time
   - [ ] RFC 2047 encoded-word Unicode preview
   - [ ] Base64 decoded text preview (first 50 lines) and image metadata/preview
 - [ ] Core commands / code actions via `email-ls` LSP:
-  - [ ] `Email: Decode Base64`
+  - [ ] `Email: Decode Base64` & `Email: Encode Base64`
   - [ ] `Email: Decode Encoded-Words`
-  - [ ] `Email: Decode Quoted-Printable`
+  - [ ] `Email: Decode Quoted-Printable` & `Email: Encode Quoted-Printable`
   - [ ] `Email: Export Attachment to File`
   - [ ] `Email: Generate Delivery Report`
   - [ ] `Email: Anonymize Emails and Names`
