@@ -40,6 +40,7 @@ For prerequisites, grammar tooling, and local development details, see **[INSTAL
 
 ## References
 
+- **Website**: [mariozaizar.github.io/zed-email](https://mariozaizar.github.io/zed-email/)
 - **Documentation**:
   - [FEATURES.md](FEATURES.md)
   - [INSTALL.md](INSTALL.md)

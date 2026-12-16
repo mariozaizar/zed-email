@@ -18,6 +18,7 @@ The project is currently in **Phase 1 (Proof of Concept)** (see `ROADMAP.md` and
   - `folds.scm`: Code folding rules for headers, MIME parts, HTML bodies, and Base64 blocks.
 - `tree-sitter-email/`: Isolated Tree-sitter grammar package (`grammar.js`, generated `src/parser.c`, C external scanner `src/scanner.c`, and corpus tests in `test/corpus/`).
 - `fixtures/`: Sample `.eml` and `.mbox` files for local verification in Zed.
+- `docs/`: Zero-dependency GitHub Pages promotional landing page (`https://mariozaizar.github.io/zed-email/`).
 - `grammars/` *(gitignored)*: Reserved exclusively for Zed's own extension build/clone cache when compiling `[grammars.email]` to WebAssembly. **Never** store tracked source files under `grammars/`.
 
 ### Technical Constraints & Testing Protocol
