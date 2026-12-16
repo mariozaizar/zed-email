@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added a single-page GitHub Pages promotional website in `docs/` (`index.html`, `styles.css`, `theme.js`, `.nojekyll`, and `docs/images/`) featuring Zed monochrome gray accents, top navigation (`Get Started`, `News`, `Sponsor`, dark/light theme toggle, GitHub link), Install Dev Extension & Roadmap CTAs with copyable `git clone` snippet, theme-switching light/dark editor screenshots with a full-resolution lightbox modal, an 8-card feature highlight grid linking to `FEATURES.md`, and footer links (`Mario Zaizar`, `MIT License`, `GitHub`, `Get Involved`).
+
+### Changed
+
+- Updated `README.md` and `AGENTS.md` to reference `https://mariozaizar.github.io/zed-email/`, and aligned `.github/PULL_REQUEST_TEMPLATE.md` with a `### Screenshots` section.
+
 ## [0.2.1] - 2026-12-09
 
 ### Changed
