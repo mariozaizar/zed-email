@@ -31,6 +31,21 @@ During pre-Marketplace phase, install `zed-email` locally as a Zed Dev Extension
 
 For prerequisites, grammar tooling, and local development details, see **[INSTALL.md](INSTALL.md)**.
 
+## Recommended Zed Settings
+
+To enable `email-ls`'s hierarchical Document Outline (`Message-ID`, `Multipart`, `Part`, `Attachment` with filenames, without injected HTML tags) and LSP code folding (MBOX messages, header blocks, MIME parts, and Base64 payloads), add the following to your Zed `settings.json` (`Cmd+,` / `Ctrl+,`):
+
+```json
+{
+  "languages": {
+    "Email": {
+      "document_symbols": "on",
+      "document_folding_ranges": "on"
+    }
+  }
+}
+```
+
 ## FAQ
 
 - **Why Tree-sitter instead of TextMate/Sublime regex grammars?**

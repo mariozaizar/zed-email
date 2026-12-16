@@ -1,5 +1,7 @@
 node_modules/
 grammars/
+target/
+email-ls/dist/
 tree-sitter-email/build/
 tree-sitter-email/target/
 tree-sitter-email/bindings/
