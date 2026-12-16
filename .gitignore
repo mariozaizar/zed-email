@@ -1,6 +1,7 @@
 node_modules/
 grammars/
 target/
+extension.wasm
 email-ls/dist/
 tree-sitter-email/build/
 tree-sitter-email/target/

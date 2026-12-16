@@ -25,15 +25,15 @@ Tracking checklist for **`zed-email`** feature parity with `vscode-email` and Ze
 - [ ] Decide whether to keep `tree-sitter-email/` in-repo or extract to `mariozaizar/tree-sitter-email` before submitting PR to `zed-industries/extensions`
 
 ## 4. `email-ls` LSP — `vscode-email` Feature Parity (Phases 4–5)
-- [ ] **Navigation & Templates (`v0.3.0`)**:
-  - [ ] `email-ls` TypeScript/Node.js LSP server + `zed_extension_api` Wasm shim (`src/lib.rs`)
-  - [ ] Hierarchical `textDocument/documentSymbol` (`Header Section`, `Message-ID`, `Multipart`, `Part`, `Attachment`, `Message N`)
-  - [ ] Cross-file `Message-ID` lookup via `workspace/symbol` (`Cmd+T`)
-  - [ ] Dynamic snippet completions (`textDocument/completion`) with live RFC 5322 UTC `Date:` and unique `Message-ID:`
-- [ ] **Hover Previews (`v0.4.0`)**:
-  - [ ] Local + UTC timestamp conversion with relative time (`Date:`, `Received:`, MBOX)
-  - [ ] RFC 2047 encoded-word Unicode preview (`=?charset?B|Q?...?=`)
-  - [ ] Base64 decoded text preview (first 100 lines, code-fence safe) and image metadata (format, pixel dimensions, size)
+- [x] **Navigation & Templates (`v0.3.0`)**:
+  - [x] `email-ls` TypeScript/Node.js LSP server + `zed_extension_api` Wasm shim (`src/lib.rs`)
+  - [x] Hierarchical `textDocument/documentSymbol` (`Message-ID`, `Multipart`, `Part`, `Attachment`, `Message N`)
+  - [x] Cross-file `Message-ID` lookup via `workspace/symbol` (`Cmd+T`)
+  - [x] Dynamic snippet completions (`textDocument/completion`) with live RFC 5322 UTC `Date:` and unique `Message-ID:`
+- [x] **Hover Previews (`v0.4.0`)**:
+  - [x] Local time conversion with relative time (`Date:`, `Received:`, MBOX)
+  - [x] RFC 2047 encoded-word Unicode preview (`=?charset?B|Q?...?=`)
+  - [x] Base64 decoded text preview (first 100 lines, code-fence safe) and inline image preview (PNG/JPEG/GIF + dimensions & size)
 - [ ] **In-Place Transforms & Header Comment Toggling (`v0.5.0`)**:
   - [ ] `Email: Decode Base64` (binary safeguard + smart block expansion) & `Email: Encode Base64` (76-char wrap)
   - [ ] `Email: Decode Quoted-Printable` (charset-aware + soft-wrap expansion) & `Email: Encode Quoted-Printable`
