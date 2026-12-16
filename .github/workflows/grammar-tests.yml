@@ -48,6 +48,7 @@ jobs:
         run: |
           ./node_modules/.bin/tree-sitter generate
           ./node_modules/.bin/tree-sitter test
+          node --test test/stress.mjs
 
       - name: Parse email fixtures
         working-directory: tree-sitter-email

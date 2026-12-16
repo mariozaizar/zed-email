@@ -53,22 +53,22 @@ Reach syntax, embedded-language, and navigation parity with `email.sublime-synta
 - **Embedded Formats & Navigation**: `.mboxz` support, `> ` reply-quote comment toggling, `outline.scm` (`Cmd+Shift+O` navigation for messages, headers, and MIME parts), and embedded language injections (`text/x-amp-html`, XML, Diff/Patch, JSON, `message/rfc822`, `message/delivery-status`)
 - **Rich Headers & Traces**: Structured `Received:` delivery trace parsing, authentication headers (`DKIM`, `SPF`, `ARC`), custom `X-*` headers, URLs, IPv4/IPv6, RFC 5322 `(comments)`, Quoted-Printable escape highlighting (`=XX` / soft breaks), and reply-quoted lines (`> ...`)
 
-### Phase 3: `zed-email` Marketplace Release *(Next — MVP)*
-Publish `zed-email` to the official Zed Extensions Marketplace as soon as Phase 2 (full syntax & navigation MVP) is complete:
+### Phase 3: `zed-email` Marketplace Release & MVP Polish *(In Progress — `v0.2.2`)*
+Finalize MVP polish and publish `zed-email` to the official Zed Extensions Marketplace:
+- MBOX message-level folding, enriched Tree-sitter outline, native email authoring snippets (`snippets/email.json`), and Tree-sitter stress/pathological tests (multi-MB Base64, >8 nested multiparts, unclosed boundaries, mixed CRLF/LF)
 - Finalize `extension.toml`, README, screenshots, and CI release verification
 - Submit PR adding `zed-email` as a submodule to `zed-industries/extensions`
 
-### Phase 4: Core Commands (`email-ls` LSP) & Hardening
-Add an editor-agnostic `email-ls` language server (initially in-repo, wired into `zed-email` via `zed_extension_api`) delivering interactive decoding and export commands, plus stress/pathological test hardening:
-- **Code Actions (`Cmd+.` / `Ctrl+.`)**:
-  - Decode Base64 in place (with binary safeguards)
-  - Decode RFC 2047 Encoded-Words in place (Unicode)
-  - Decode Quoted-Printable in place (charset-aware)
-  - Export Attachment to File
-- **Stress & Pathological Testing**: Multi-MB Base64 payloads, deep (>8) multipart nesting, unclosed boundaries, and mixed CRLF/LF
+### Phase 4: `email-ls` LSP — `vscode-email` Feature Parity *(Planned — `v0.3.0`–`v0.7.0`)*
+Add an editor-agnostic TypeScript/Node.js `email-ls` language server (initially in-repo, wired into `zed-email` via `zed_extension_api` and `zed::node_binary_path()`) bringing full `vscode-email` parity to Zed across incremental releases:
+- **Navigation & Dynamic Templates (`v0.3.0`)**: Hierarchical `textDocument/documentSymbol` (`Cmd+Shift+O`), cross-file `Message-ID` lookup via `workspace/symbol` (`Cmd+T`), and live-timestamp snippet completions (`textDocument/completion`)
+- **Hover Previews (`v0.4.0`)**: Timestamp Local + UTC + relative time, RFC 2047 encoded-word Unicode preview, and Base64 decoded text (first 100 lines) / image metadata
+- **In-Place Transforms & Header Comments (`v0.5.0`)**: Code Actions (`Cmd+.` / `Ctrl+.`) for Base64 Decode/Encode, Quoted-Printable Decode/Encode, RFC 2047 Decode, and RFC 5322 `( ... )` header comment toggling
+- **Inspection & Export (`v0.6.0`)**: Code Actions for Save Attachment, Generate Delivery Report (`email-delivery-report.md` with Mermaid `pie` & `flowchart LR`), and 2-pass Anonymize Email Addresses
+- **Sanitized Preview (`v0.7.0`)**: `Email: Preview Contents in Browser` Code Action rendering sanitized HTML with `cid:` inline images and remote-image blocking by default
 
-### Phase 5: Advanced Interactive Features & Ecosystem Extraction
-Expand beyond the core commands and extract shared components for other editors:
-- **Hover Previews & Rich LSP**: Base64 text preview (first 50 lines), timestamp local + UTC conversion, Base64 image metadata/previews, RFC header hover docs, diagnostics (missing `From`/`Date`, 998-char line limits), completions, and cross-file `Message-ID` workspace symbols (`Cmd+T`)
+### Phase 5: Advanced LSP Diagnostics & Ecosystem Extraction
+Expand beyond `vscode-email` parity and extract shared components for other editors:
+- **Diagnostics & RFC Docs**: RFC header hover documentation, diagnostics (missing `From`/`Date`, 998-char line limits), and header completions
 - **Standalone Extraction**: Extract `tree-sitter-email` (with Node.js, Rust, Python, Wasm bindings) and `email-ls` into standalone repositories
 - **Broader Ecosystem Adoption**: Support Neovim, Helix, Emacs, Pulsar (`language-eml`), VS Code, and Sublime Text

@@ -1,82 +1,47 @@
 # TODO
 
-Checklist to get the initial **`zed-email`** Proof of Concept running locally in Zed.
+Tracking checklist for **`zed-email`** feature parity with `vscode-email` and Zed Marketplace readiness. Completed capabilities are documented in **[FEATURES.md](FEATURES.md)**.
 
-## 1. Development Environment
+## 1. Development Environment (for `email-ls` Wasm Shim)
 - [ ] Install Rust via `rustup` and add the Wasm target:
   ```bash
   rustup target add wasm32-wasip2
   ```
-- [x] Install `tree-sitter-cli` (for building and testing the grammar locally):
-  ```bash
-  npm --prefix tree-sitter-email install
-  # or: npm install -g tree-sitter-cli / cargo install tree-sitter-cli
-  ```
-- [ ] Confirm Zed is installed and CLI (`zed --foreground`) works for viewing extension logs.
+- [x] Install `tree-sitter-cli` (`npm --prefix tree-sitter-email install`)
+- [x] Confirm Zed CLI (`zed --version`) is installed
 
-## 2. Repository Scaffolding
-- [x] Add `LICENSE` (MIT) at the repository root (`LICENSE.md` present; required by Zed's extension registry).
-- [x] Create `extension.toml` at the repository root:
-  - `id = "email"`
-  - `name = "Email"`
-  - `schema_version = 1`
-  - `version = "0.0.1"`
-  - `description = "Email support for Zed (EML, MBOX, MBX, MSG, MIME, RFC 5322)"`
-  - `[grammars.email]` pointing to the grammar repo URL + commit SHA
-- [x] Create `languages/email/config.toml`:
-  - `name = "Email"`
-  - `grammar = "email"`
-  - `path_suffixes = ["eml", "mbox", "mbx", "msg"]`
-  - `first_line_pattern` (optional, e.g. `^From ` for mbox or `^(Return-Path|Delivered-To|Received):`)
-
-## 3. Prototype Tree-sitter Grammar
-> **Note:** Zed compiles grammars listed under `[grammars.<name>]` in `extension.toml` from a Git `repository` + `rev` (commit SHA) into its own `grammars/<name>` build cache directory. For the POC, the grammar lives in `tree-sitter-email/` (`path = "tree-sitter-email"`) so it never collides with `grammars/`, ready for extraction into its own repo in Phase 2.
-
-- [x] Initialize grammar (`tree-sitter init`) with `grammar.js`.
-- [x] Parse core RFC 5322 structures:
-  - [x] Header field name + colon + value (including folded multiline headers)
-  - [x] Email addresses (`Name <user@domain.com>`)
-  - [x] RFC 2047 encoded-words (`=?UTF-8?B?...?=`, `=?UTF-8?Q?...?=`)
-  - [x] Header/body blank-line separator
-- [x] Parse core MIME structures:
-  - [x] Multipart boundary delimiters (`--boundary` and `--boundary--`)
-  - [x] Per-part MIME headers (`Content-Type`, `Content-Transfer-Encoding`)
-  - [x] Plain text, HTML, Base64, and Quoted-Printable body blocks
-- [x] Add corpus tests (`test/corpus/*.txt`) and verify with `tree-sitter test`.
-
-## 4. Zed Highlight & Injection Queries
-- [x] Create `languages/email/highlights.scm` mapping AST nodes to Zed theme captures (`@property`, `@keyword`, `@string`, `@string.special`, `@constant`, `@comment`, etc.).
-- [x] Create `languages/email/injections.scm` to highlight embedded HTML (`text/html`) parts using Zed's built-in HTML grammar.
-- [x] *(Optional)* Create `languages/email/outline.scm` or `folds.scm` for folding headers and MIME parts.
-
-## 5. Local Testing in Zed
-- [x] Copy sample fixtures (basic `.eml`, multipart HTML/plain `.eml`, RFC 2047 headers, Windows-1251 / Base64 / Quoted-Printable) into a local `fixtures/` folder.
-- [x] In Zed, open Extensions (`zed: extensions`) → click **Install Dev Extension** → select the `zed-email` directory.
-- [x] Open the fixture `.eml` files and verify:
-  - [x] Zed automatically detects the `Email` language
-  - [x] Headers, addresses, encoded-words, and boundaries highlight cleanly across light & dark themes
-  - [x] Embedded HTML bodies receive HTML syntax highlighting
-  - [ ] Check `zed: open log` / `zed --foreground` for zero grammar or query errors
-
-## 6. POC Exit Criteria (Before Phase 2)
-- [ ] Real-world multipart `.eml` and `.mbox` files parse quickly without syntax errors or UI lag.
-- [ ] Decide whether to split the grammar into `mariozaizar/tree-sitter-email` before submitting to `zed-industries/extensions`.
-- [x] Verify `email` extension ID is still unclaimed in [`zed-industries/extensions`](https://github.com/zed-industries/extensions/tree/main/extensions).
-
-## 7. Feature Parity Gaps (Post-MVP)
+## 2. Syntax, Folding, Outline & Snippets (`v0.2.2` MVP)
+- [x] Core RFC 5322, MIME, RFC 2047, `Received:` traces, auth/`X-*` headers, URLs, IPs, QP escapes, and reply quotes (`tree-sitter-email/`)
+- [x] Embedded language injections (`text/html`, `text/x-amp-html`, XML, JSON, Diff/Patch, recursive `message/rfc822`)
+- [x] Code folding for headers, MIME parts, body blocks, and MBOX messages (`languages/email/folds.scm`)
+- [x] Fallback Tree-sitter outline (`languages/email/outline.scm`) for `Message-ID` and MIME parts/multiparts
+- [x] Email authoring snippets (`snippets/email.json`: `email-template-plain-text`, `email-template-html`, `email-template-multipart`)
+- [x] Stress & pathological grammar tests (2 MB Base64, >8 nested multiparts, unclosed boundaries, mixed CRLF/LF)
 - [ ] Embedded `text/calendar` (`.ics`) syntax injection when an ICS grammar is available in Zed
-- [ ] Header comment toggling (`( ... )`) in addition to `> ` reply quoting
-- [ ] Email authoring snippets (plain-text, HTML, multipart, and attachments `.eml` templates)
-- [ ] Hover previews via `email-ls` LSP:
-  - [ ] Local + UTC timestamp conversion with relative time
-  - [ ] RFC 2047 encoded-word Unicode preview
-  - [ ] Base64 decoded text preview (first 50 lines) and image metadata/preview
-- [ ] Core commands / code actions via `email-ls` LSP:
-  - [ ] `Email: Decode Base64` & `Email: Encode Base64`
-  - [ ] `Email: Decode Encoded-Words`
-  - [ ] `Email: Decode Quoted-Printable` & `Email: Encode Quoted-Printable`
-  - [ ] `Email: Export Attachment to File`
-  - [ ] `Email: Generate Delivery Report`
-  - [ ] `Email: Anonymize Emails and Names`
-- [ ] Cross-file `Message-ID` workspace symbol lookup (`Cmd+T`)
 
+## 3. Zed Marketplace Release (`ROADMAP.md` Phase 3)
+- [x] Verify `email` extension ID is unclaimed in [`zed-industries/extensions`](https://github.com/zed-industries/extensions/tree/main/extensions)
+- [ ] Check `zed: open log` / `zed --foreground` for zero grammar or query errors on all fixtures
+- [ ] Decide whether to keep `tree-sitter-email/` in-repo or extract to `mariozaizar/tree-sitter-email` before submitting PR to `zed-industries/extensions`
+
+## 4. `email-ls` LSP — `vscode-email` Feature Parity (Phases 4–5)
+- [ ] **Navigation & Templates (`v0.3.0`)**:
+  - [ ] `email-ls` TypeScript/Node.js LSP server + `zed_extension_api` Wasm shim (`src/lib.rs`)
+  - [ ] Hierarchical `textDocument/documentSymbol` (`Header Section`, `Message-ID`, `Multipart`, `Part`, `Attachment`, `Message N`)
+  - [ ] Cross-file `Message-ID` lookup via `workspace/symbol` (`Cmd+T`)
+  - [ ] Dynamic snippet completions (`textDocument/completion`) with live RFC 5322 UTC `Date:` and unique `Message-ID:`
+- [ ] **Hover Previews (`v0.4.0`)**:
+  - [ ] Local + UTC timestamp conversion with relative time (`Date:`, `Received:`, MBOX)
+  - [ ] RFC 2047 encoded-word Unicode preview (`=?charset?B|Q?...?=`)
+  - [ ] Base64 decoded text preview (first 100 lines, code-fence safe) and image metadata (format, pixel dimensions, size)
+- [ ] **In-Place Transforms & Header Comment Toggling (`v0.5.0`)**:
+  - [ ] `Email: Decode Base64` (binary safeguard + smart block expansion) & `Email: Encode Base64` (76-char wrap)
+  - [ ] `Email: Decode Quoted-Printable` (charset-aware + soft-wrap expansion) & `Email: Encode Quoted-Printable`
+  - [ ] `Email: Decode Encoded-Words` (RFC 2047)
+  - [ ] `Email: Toggle Header Comment ( ... )` inside header blocks (complementing native `> ` body toggling)
+- [ ] **Inspection & Export Tools (`v0.6.0`)**:
+  - [ ] `Email: Save Attachment` (non-clobbering save alongside `.eml` file)
+  - [ ] `Email: Generate Delivery Report` (`email-delivery-report.md` with delay table, Mermaid `pie` and `flowchart LR`)
+  - [ ] `Email: Anonymize Email Addresses` (2-pass consistent identity replacement)
+- [ ] **Sanitized HTML Preview (`v0.7.0`)**:
+  - [ ] `Email: Preview Contents in Browser` (sanitized HTML with `cid:` inline images, scripts stripped, remote images blocked by default)

@@ -1,4 +1,5 @@
 [
+  (mbox_message)
   (header_section)
   (mime_part)
   (base64_body)
