@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
+### Added
+
+- **Timestamp Hover (`textDocument/hover`)**: Hovering `Date:`, `Received:`, or MBOX timestamps displays Local time and human-readable relative time (e.g., *2 hours ago*).
+- **RFC 2047 Encoded-Word Hover (`textDocument/hover`)**: Hovering `=?charset?B|Q?...?=` sequences displays the decoded Unicode text along with charset and encoding metadata.
+- **Base64 Block Hover (`textDocument/hover`)**: Hovering Base64 payloads shows decoded text previews (first 100 lines, charset-aware, code-fence escaped), inline image previews with parsed pixel dimensions & byte size (PNG, JPEG, GIF up to 1 MB), or binary payload notices.
+- **Configurable Hover Toggle**: Respects `lsp.email-ls.settings.hover.enabled` (enabled by default).
+
 ## [0.3.0] - 2026-12-16
 
 ### Added
@@ -77,7 +86,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/mariozaizar/zed-email/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mariozaizar/zed-email/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/mariozaizar/zed-email/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/mariozaizar/zed-email/compare/v0.2.0...v0.2.1

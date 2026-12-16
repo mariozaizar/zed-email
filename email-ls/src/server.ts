@@ -1,6 +1,7 @@
 import * as process from 'node:process';
+import { buildDocumentHover } from './hoverHelpers.js';
 import { LspTransport } from './lspTransport.js';
-import type { JsonRpcRequest } from './lspTypes.js';
+import type { JsonRpcRequest, Position } from './lspTypes.js';
 import {
   buildDocumentSymbols,
   buildFoldingRanges,
@@ -44,6 +45,11 @@ interface DidCloseParams {
 
 interface TextDocumentParams {
   textDocument: { uri: string };
+}
+
+interface TextDocumentPositionParams {
+  textDocument: { uri: string };
+  position: Position;
 }
 
 interface WorkspaceSymbolParams {
@@ -96,13 +102,14 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
               documentSymbolProvider: true,
               workspaceSymbolProvider: true,
               foldingRangeProvider: true,
+              hoverProvider: true,
               completionProvider: {
                 resolveProvider: false,
               },
             },
             serverInfo: {
               name: 'email-ls',
-              version: '0.3.0',
+              version: '0.4.0',
             },
           });
         }
@@ -156,6 +163,21 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
         const text = p?.textDocument?.uri ? documents.get(p.textDocument.uri) : undefined;
         if (id !== undefined) {
           transport.sendResponse(id, text ? buildFoldingRanges(text) : []);
+        }
+        return;
+      }
+
+      case 'textDocument/hover': {
+        const p = params as TextDocumentPositionParams;
+        if (id !== undefined) {
+          if (!settings.hover.enabled) {
+            transport.sendResponse(id, null);
+            return;
+          }
+          const text = p?.textDocument?.uri ? documents.get(p.textDocument.uri) : undefined;
+          const hover =
+            text && p?.position ? buildDocumentHover(text, p.position) : null;
+          transport.sendResponse(id, hover);
         }
         return;
       }
