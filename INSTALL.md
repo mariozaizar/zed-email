@@ -33,8 +33,24 @@ You can install and test `zed-email` locally right now using Zed's **Install Dev
    rev = "<commit-sha>"
    path = "tree-sitter-email"
    ```
-3. In Zed, open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) → run **`zed: extensions`** → click **Install Dev Extension** → select the `zed-email` directory.
-4. Open any sample file in `fixtures/emails/` (such as `fixtures/emails/multipart/nested_multipart.eml`) to verify `Email` language detection, syntax highlighting, folding, and HTML injection.
+3. Build the `email-ls` language server bundle:
+   ```bash
+   npm --prefix email-ls install
+   npm --prefix email-ls run build
+   ```
+4. In Zed, open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) → run **`zed: extensions`** → click **Install Dev Extension** → select the `zed-email` directory.
+5. *(Recommended)* Enable LSP Document Symbols and LSP Folding Ranges for `Email` in your Zed `settings.json` (`Cmd+,` / `Ctrl+,`):
+   ```json
+   {
+     "languages": {
+       "Email": {
+         "document_symbols": "on",
+         "document_folding_ranges": "on"
+       }
+     }
+   }
+   ```
+6. Open any sample file in `fixtures/emails/` (such as `fixtures/emails/multipart/nested_multipart.eml` or `fixtures/emails/formats/unix_mailbox.mbox`) to verify `Email` language detection, syntax highlighting, outline (`Cmd+Shift+O`), `Message-ID` workspace search (`Cmd+T`), folding, and HTML injection.
 
 ### Updating After Grammar Changes
 

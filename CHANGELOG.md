@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
+### Added
+
+- **`email-ls` Language Server (`email-ls/`)**: Added a zero-runtime-dependency TypeScript/Node.js LSP server (`dist/email-ls.cjs`) with a linear-time RFC 5322 / MIME / MBOX parser and byte-accurate JSON-RPC 2.0 stdio transport.
+- **Zed Wasm Extension Shim (`Cargo.toml`, `src/lib.rs`)**: Wired `[language_servers.email-ls]` into `extension.toml` via `zed_extension_api = "0.7.0"` with local dev checkout detection, `PATH` override, and automated GitHub Release asset downloads via `zed::node_binary_path()`.
+- **Hierarchical Document Outline (`textDocument/documentSymbol`)**: Full `Cmd+Shift+O` outline matching `email.sublime-syntax` formatting (`Message-ID: ...`, `Multipart: ...`, `Part: ...`, `Attachment: <mime> "<filename>"`, and MBOX `Message N` trees) without injected HTML tag clutter.
+- **LSP Code Folding (`textDocument/foldingRange`)**: Enables real non-indented folding in Zed for MBOX messages, header sections, MIME parts, and Base64 payloads (when `"document_folding_ranges": "on"` is enabled in Zed).
+- **Cross-File `Message-ID` Lookup (`workspace/symbol`)**: Workspace-wide `Cmd+T` lookup across `.eml`, `.msg`, `.mbx`, `.mbox`, and `.mboxz` files using a capped header-only scanner.
+- **Dynamic Email Template Completions (`textDocument/completion`)**: `email-template-plain-text`, `email-template-html`, and `email-template-multipart` snippet completions injecting live RFC 5322 UTC `Date:` and unique `Message-ID:` headers.
+
 ## [0.2.2] - 2026-12-16
 
 ### Added
@@ -66,7 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mariozaizar/zed-email/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/mariozaizar/zed-email/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/mariozaizar/zed-email/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mariozaizar/zed-email/compare/v0.1.0...v0.2.0
