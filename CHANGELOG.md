@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- **In-Place Decoding & Encoding Code Actions (`textDocument/codeAction`, `Cmd+.`)**:
+  - `Email: Decode Base64` (with contiguous block expansion, MIME charset awareness, and automatic binary safeguard) & `Email: Encode Base64` (RFC 2045 76-character wrapping).
+  - `Email: Decode Quoted-Printable` (with soft-wrap `=` line expansion, charset awareness, and binary safeguard) & `Email: Encode Quoted-Printable`.
+  - `Email: Decode Encoded-Words` (in-place RFC 2047 `=?charset?B|Q?...?=` Unicode decoding).
+
 ## [0.4.0] - 2026-12-16
 
 ### Added
@@ -86,7 +95,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/mariozaizar/zed-email/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mariozaizar/zed-email/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mariozaizar/zed-email/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/mariozaizar/zed-email/compare/v0.2.1...v0.2.2
