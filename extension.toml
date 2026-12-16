@@ -1,10 +1,11 @@
 id = "email"
 name = "Email"
-version = "0.2.1"
+version = "0.2.2"
 schema_version = 1
 authors = ["Mario Zaizar"]
 description = "Email support for Zed (EML, MBOX, MBX, MSG, MIME, RFC 5322)"
 repository = "https://github.com/mariozaizar/zed-email"
+snippets = ["./snippets/email.json"]
 
 [grammars.email]
 repository = "https://github.com/mariozaizar/zed-email"

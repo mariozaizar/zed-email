@@ -7,12 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-16
+
 ### Added
 
+- **Email Authoring Snippets (`snippets/email.json`)**: Added native Zed snippets (`email-template-plain-text`, `email-template-html`, `email-template-multipart`) registered in `extension.toml` with interactive tabstops for plain-text, HTML, and multipart-with-attachment emails.
+- **MBOX Tree-sitter Folding (`languages/email/folds.scm`)**: Added `(mbox_message) @fold` for Tree-sitter folding queries (full non-indented email folding in Zed will be provided via `email-ls` `textDocument/foldingRange` in `v0.3.0`).
+- **Focused Outline (`languages/email/outline.scm`)**: Filtered the Tree-sitter outline to display only `Message-ID` headers and MIME parts/multiparts (`Content-Type`), excluding `In-Reply-To`, `References`, `Content-ID`, and MBOX envelope email addresses.
+- **Grammar Stress & Pathological Tests (`tree-sitter-email/test/stress.mjs`)**: Added automated tests verifying bounded linear-time parsing on 2 MB Base64 attachments, >8 nested multipart levels, unclosed MIME boundaries, and mixed CRLF/LF line endings in CI.
 - Added a single-page GitHub Pages promotional website in `docs/` (`index.html`, `styles.css`, `theme.js`, `.nojekyll`, and `docs/images/`) featuring Zed monochrome gray accents, top navigation (`Get Started`, `News`, `Sponsor`, dark/light theme toggle, GitHub link), Install Dev Extension & Roadmap CTAs with copyable `git clone` snippet, theme-switching light/dark editor screenshots with a full-resolution lightbox modal, an 8-card feature highlight grid linking to `FEATURES.md`, and footer links (`Mario Zaizar`, `MIT License`, `GitHub`, `Get Involved`).
 
 ### Changed
 
+- Reconciled `TODO.md` and `ROADMAP.md` with `v0.2.2` MVP status and the phased `email-ls` plan for `vscode-email` feature parity.
 - Updated `README.md` and `AGENTS.md` to reference `https://mariozaizar.github.io/zed-email/`, and aligned `.github/PULL_REQUEST_TEMPLATE.md` with a `### Screenshots` section.
 
 ## [0.2.1] - 2026-12-09
@@ -59,7 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/mariozaizar/zed-email/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/mariozaizar/zed-email/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mariozaizar/zed-email/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mariozaizar/zed-email/compare/v0.0.1...v0.1.0

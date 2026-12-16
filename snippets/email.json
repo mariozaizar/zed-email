@@ -1,0 +1,81 @@
+{
+  "Plain-Text Email": {
+    "prefix": "email-template-plain-text",
+    "body": [
+      "From: Sender <${1:sender@example.com}>",
+      "To: Recipient <${2:recipient@example.com}>",
+      "Date: ${3:Wed, 16 Dec 2026 12:00:00 +0000}",
+      "Subject: ${4:Hello from zed-email}",
+      "Message-ID: <${5:msg-1}@example.com>",
+      "MIME-Version: 1.0",
+      "Content-Type: text/plain; charset=\"UTF-8\"",
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      "${0:Hello, this is a plain-text test email.}"
+    ],
+    "description": "Insert a Plain-Text Email template"
+  },
+  "HTML Email": {
+    "prefix": "email-template-html",
+    "body": [
+      "From: Sender <${1:sender@example.com}>",
+      "To: Recipient <${2:recipient@example.com}>",
+      "Date: ${3:Wed, 16 Dec 2026 12:00:00 +0000}",
+      "Subject: ${4:Hello from zed-email}",
+      "Message-ID: <${5:msg-1}@example.com>",
+      "MIME-Version: 1.0",
+      "Content-Type: text/html; charset=\"UTF-8\"",
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      "<!DOCTYPE html>",
+      "<html>",
+      "<body>",
+      "  <p>${0:Hello, this is an <strong>HTML</strong> test email.}</p>",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Insert an HTML Email template"
+  },
+  "Multipart Email with Attachment": {
+    "prefix": "email-template-multipart",
+    "body": [
+      "From: Sender <${1:sender@example.com}>",
+      "To: Recipient <${2:recipient@example.com}>",
+      "Date: ${3:Wed, 16 Dec 2026 12:00:00 +0000}",
+      "Subject: ${4:Hello from zed-email}",
+      "Message-ID: <${5:msg-1}@example.com>",
+      "MIME-Version: 1.0",
+      "Content-Type: multipart/mixed; boundary=\"mixed-boundary\"",
+      "",
+      "--mixed-boundary",
+      "Content-Type: multipart/alternative; boundary=\"alt-boundary\"",
+      "",
+      "--alt-boundary",
+      "Content-Type: text/plain; charset=\"UTF-8\"",
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      "${6:Hello, this is a multipart test email.}",
+      "",
+      "--alt-boundary",
+      "Content-Type: text/html; charset=\"UTF-8\"",
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      "<!DOCTYPE html>",
+      "<html>",
+      "<body>",
+      "  <p>${0:Hello, this is a <strong>multipart</strong> test email.}</p>",
+      "</body>",
+      "</html>",
+      "",
+      "--alt-boundary--",
+      "--mixed-boundary",
+      "Content-Type: text/plain; charset=\"UTF-8\"; name=\"note.txt\"",
+      "Content-Disposition: attachment; filename=\"note.txt\"",
+      "Content-Transfer-Encoding: base64",
+      "",
+      "SGVsbG8gZnJvbSBhdHRhY2htZW50IQ==",
+      "--mixed-boundary--"
+    ],
+    "description": "Insert Multipart Email template"
+  }
+}
