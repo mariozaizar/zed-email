@@ -62,8 +62,12 @@ To enable `email-ls`'s hierarchical Document Outline (`Message-ID`, `Multipart`,
 
 - **Why Tree-sitter instead of TextMate/Sublime regex grammars?**
   Tree-sitter parses incrementally in linear time ($O(n)$) without catastrophic regex backtracking (ReDoS), even on huge Base64 attachments or malformed MIME payloads.
-- **How do I access Base64/Quoted-Printable decoding, Save Attachment, Delivery Reports, and Anonymizer?**
-  Press `Cmd+.` (macOS) or `Ctrl+.` (Linux/Windows) on any email buffer to open Zed's LSP Code Actions powered by `email-ls`. You can also toggle hover previews in Zed's `settings.json` under `lsp.email-ls.settings.hover.enabled`.
+- **How do I access Base64/Quoted-Printable decoding, Save Attachment, Delivery Reports, Anonymizer, and Preview?**
+  Press `Cmd+.` (macOS) or `Ctrl+.` (Linux/Windows) on any email buffer to open Zed's LSP Code Actions powered by `email-ls`. You can also configure hover and preview behavior in Zed's `settings.json` under `lsp.email-ls.settings`.
+- **What are the current Zed platform limitations compared to `vscode-email` and `email.sublime-syntax`?**
+  - **Browser-based HTML preview**: Zed does not currently expose an extension Webview API, so `Email: Preview Contents in Browser` opens the sanitized HTML preview in your default browser rather than an in-editor pane.
+  - **Save Attachment destination**: Neither `zed_extension_api` nor LSP 3.17 provides an in-editor save dialog or path input bar, so `Email: Save Attachment` writes directly alongside the `.eml` file using a sanitized, non-clobbering filename (`-2`, `-3`, etc.).
+  - **Comment toggling (`Cmd+/`)**: Zed's `config.toml` only supports static `line_comments = ["> "]`, so `Cmd+/` toggles reply quotes rather than dynamically switching to RFC 5322 `( ... )` comments inside headers.
 
 ## References
 
@@ -71,7 +75,7 @@ To enable `email-ls`'s hierarchical Document Outline (`Message-ID`, `Multipart`,
 - **Documentation**:
   - [FEATURES.md](FEATURES.md)
   - [INSTALL.md](INSTALL.md)
-  - [ROADMAP.md](ROADMAP.md)
+  - [ARCHITECTURE.md](ARCHITECTURE.md)
   - [TODO.md](TODO.md)
   - [CHANGELOG.md](CHANGELOG.md)
   - [CONTRIBUTING.md](CONTRIBUTING.md)

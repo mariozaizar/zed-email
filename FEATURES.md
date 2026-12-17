@@ -1,6 +1,6 @@
 # Features
 
-This guide documents the currently implemented capabilities of `zed-email` (powered by **Tree-sitter** and the built-in **`email-ls`** language server) and summarizes upcoming features from the [Roadmap](ROADMAP.md).
+This guide documents the currently implemented capabilities of `zed-email` (powered by **Tree-sitter** and the built-in **`email-ls`** language server) and summarizes upcoming work tracked in [TODO.md](TODO.md).
 
 ## Supported File Formats
 
@@ -26,6 +26,7 @@ This guide documents the currently implemented capabilities of `zed-email` (powe
 - **XML (`text/xml`, `application/xml`, `*+xml`)**: Injects `xml` into `xml_body` parts (activates automatically when Zed's **XML** extension is installed).
 - **JSON (`application/json`, `text/json`, `*+json`)**: Injects `json` into `json_body` parts.
 - **Diff / Patch (`text/x-diff`, `text/x-patch`, `application/x-patch`)**: Injects `diff` into `diff_body` parts.
+- **iCalendar (`text/calendar`)**: Injects `ical` into `calendar_body` parts (activates automatically when Zed's **iCal** extension is installed).
 - **Attached Emails (`message/rfc822`)**: Recursively injects `email` into `rfc822_body` parts for full header, multipart, and HTML highlighting inside forwarded emails.
 
 ## Navigation, Folding & Authoring (`email-ls` + Queries + Snippets)
@@ -62,6 +63,6 @@ Access context-aware email actions directly from Zed's Code Actions menu:
 
 ## Planned Features
 
-See [ROADMAP.md](ROADMAP.md) for upcoming milestones:
+See [TODO.md](TODO.md) for upcoming enhancements:
 - **Zed Marketplace Release**: Public release on the official Zed Extensions Marketplace (`zed-industries/extensions`).
 - **Diagnostics & Ecosystem Extraction**: RFC header diagnostics, hover docs, and standalone `tree-sitter-email` / `email-ls` repositories.

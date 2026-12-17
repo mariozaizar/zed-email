@@ -6,4 +6,5 @@ email-ls/dist/
 tree-sitter-email/build/
 tree-sitter-email/target/
 tree-sitter-email/bindings/
+.zed/
 .DS_Store
