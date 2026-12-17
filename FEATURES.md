@@ -1,6 +1,6 @@
 # Features
 
-This guide documents the currently implemented capabilities of `zed-email` and summarizes upcoming features from the [Roadmap](ROADMAP.md).
+This guide documents the currently implemented capabilities of `zed-email` (powered by **Tree-sitter** and the built-in **`email-ls`** language server) and summarizes upcoming features from the [Roadmap](ROADMAP.md).
 
 ## Supported File Formats
 
@@ -28,19 +28,40 @@ This guide documents the currently implemented capabilities of `zed-email` and s
 - **Diff / Patch (`text/x-diff`, `text/x-patch`, `application/x-patch`)**: Injects `diff` into `diff_body` parts.
 - **Attached Emails (`message/rfc822`)**: Recursively injects `email` into `rfc822_body` parts for full header, multipart, and HTML highlighting inside forwarded emails.
 
-## Navigation, Folding & Editing (`outline.scm`, `folds.scm`, `config.toml`)
+## Navigation, Folding & Authoring (`email-ls` + Queries + Snippets)
 
-- **Message Outline (`Cmd+Shift+O`)**: Jump directly to MBOX message envelopes, `Message-ID`/`Content-ID`, `multipart/*` containers, and MIME parts.
-- **Code Folding**: Collapse header blocks (`header_section`), individual MIME parts (`mime_part`), and body blocks (`base64_body`, `html_body`, `xml_body`, `json_body`, `diff_body`, `calendar_body`, `rfc822_body`, `delivery_status_body`).
+- **Hierarchical Document Outline (`Cmd+Shift+O`)**: Jump straight to `Message-ID`, `Multipart`, `Part`, `Attachment` (including filenames), embedded `message/rfc822` emails, and MBOX `Message N` trees — without injected HTML tag clutter (enable `"document_symbols": "on"` for `"Email"` in Zed's `settings.json`).
+- **Cross-File `Message-ID` Lookup (`Cmd+T`)**: Search across all `.eml`, `.msg`, `.mbx`, `.mbox`, and `.mboxz` files in your workspace using a fast capped header-only scanner.
+- **Smart Code Folding**: Collapse MBOX messages, header sections, MIME parts, and Base64 payloads via LSP `textDocument/foldingRange` (enable `"document_folding_ranges": "on"` for `"Email"` in Zed's `settings.json`).
+- **Email Authoring Snippets & Dynamic Templates**: Type `email-template-plain-text`, `email-template-html`, or `email-template-multipart` to insert ready-to-test email templates with interactive tabstops, live RFC 5322 UTC `Date:` headers, and unique `Message-ID:` values.
 - **Reply-Quote Comment Toggling (`Cmd+/`)**: Toggle `> ` reply quoting directly via `line_comments = ["> "]`.
+
+## Hover Previews (`email-ls`)
+
+Hover tooltips can be toggled via `lsp.email-ls.settings.hover.enabled` (enabled by default):
+
+- **Timestamp Hover**: Hover over `Date:`, `Received:`, or MBOX timestamps to see the local time and relative time (e.g., *2 hours ago*).
+- **RFC 2047 Encoded-Word Hover**: Hover over `=?charset?B|Q?...?=` sequences to preview decoded Unicode text along with charset and encoding metadata.
+- **Base64 Block Hover**: Hover over Base64 payloads to preview decoded text (first 100 lines, charset-aware, code-fence escaped), inline images (PNG, JPEG, GIF up to 1 MB with parsed pixel dimensions & byte size), or binary payload notices right at your cursor.
+
+## Code Actions (`Cmd+.` / `Ctrl+.` via `email-ls`)
+
+Access context-aware email actions directly from Zed's Code Actions menu:
+
+- **`Email: Decode Base64`** & **`Email: Encode Base64`**: Decode Base64 text in place (with contiguous block expansion, MIME charset awareness, and automatic binary safeguard) or encode into 76-character MIME-wrapped Base64.
+- **`Email: Decode Quoted-Printable`** & **`Email: Encode Quoted-Printable`**: Charset-aware in-place decoding (UTF-8, Windows-1251, ISO-8859-1, and more) with soft-wrap `=` expansion, plus 76-character soft-wrapped encoding.
+- **`Email: Decode Encoded-Words`**: Turn `=?UTF-8?...?=` header sequences into readable Unicode in place.
+- **`Email: Save Attachment`**: Extract Base64, Quoted-Printable, or text attachments from the enclosing MIME part or selection to a sanitized, non-clobbering filename alongside the `.eml` file.
+- **`Email: See Delivery Report`**: Parse chronological `Received:` hops into `email-delivery-report.md` complete with an `eml` header summary block, relay delay table (with clock-skew warnings), Mermaid `pie` chart, and horizontal Mermaid `flowchart LR`.
+- **`Email: Anonymize Email Addresses`**: 2-pass consistent identity replacement for email addresses and display names across headers and body mentions while preserving CRLF/LF line endings, ID/MIME headers, MIME boundaries, Base64 payloads, and system roles (`noreply`, `postmaster`, etc.).
 
 ## Performance & Safety
 
-- **Linear-time ($O(n)$) parsing**: Powered by a Tree-sitter grammar and a bounded-state C external scanner (`tree-sitter-email/src/scanner.c`, up to 8 nested MIME boundary levels) with no regex backtracking on large payloads.
+- **Linear-time ($O(n)$) parsing**: Powered by a Tree-sitter grammar and bounded-state C external scanner (`tree-sitter-email/src/scanner.c`, up to 8 nested MIME boundary levels) verified by automated stress tests (2 MB Base64, deep nesting, unclosed boundaries, mixed CRLF/LF).
 
 ## Planned Features
 
-See [ROADMAP.md](ROADMAP.md) for future milestones:
-- **Phase 3 (MVP Release)**: Public release on the official Zed Extensions Marketplace (`zed-industries/extensions`).
-- **Phase 4 (`email-ls` LSP & Hardening)**: Base64, RFC 2047, and Quoted-Printable decode code actions, Export Attachment to File, and stress/pathological input testing.
-- **Phase 5**: Hover previews (Base64 text, timestamps, image metadata, RFC docs), diagnostics, completions, cross-file `Message-ID` lookup, and standalone `tree-sitter-email` / `email-ls` extraction.
+See [ROADMAP.md](ROADMAP.md) for upcoming milestones:
+- **Sanitized HTML Preview (`v0.7.0`)**: `Email: Preview Contents in Browser` Code Action rendering sanitized HTML with `cid:` inline images and remote-image blocking by default.
+- **Zed Marketplace Release**: Public release on the official Zed Extensions Marketplace (`zed-industries/extensions`).
+- **Diagnostics & Ecosystem Extraction**: RFC header diagnostics, hover docs, and standalone `tree-sitter-email` / `email-ls` repositories.

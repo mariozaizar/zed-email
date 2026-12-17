@@ -1,4 +1,7 @@
+export * from './anonymizer.js';
 export * from './codeActions.js';
+export * from './commands.js';
+export * from './deliveryReport.js';
 export * from './emailParser.js';
 export * from './emailTransforms.js';
 export * from './hoverHelpers.js';
