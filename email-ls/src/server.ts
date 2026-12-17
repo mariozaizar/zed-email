@@ -1,8 +1,14 @@
 import * as process from 'node:process';
 import { buildCodeActions } from './codeActions.js';
+import {
+  CMD_GENERATE_DELIVERY_REPORT,
+  CMD_SAVE_ATTACHMENT,
+  executeGenerateDeliveryReport,
+  executeSaveAttachment,
+} from './commands.js';
 import { buildDocumentHover } from './hoverHelpers.js';
 import { LspTransport } from './lspTransport.js';
-import type { JsonRpcRequest, Position, Range } from './lspTypes.js';
+import { MessageType, type JsonRpcRequest, type Position, type Range } from './lspTypes.js';
 import {
   buildDocumentSymbols,
   buildFoldingRanges,
@@ -58,6 +64,11 @@ interface CodeActionParams {
   range: Range;
 }
 
+interface ExecuteCommandParams {
+  command: string;
+  arguments?: unknown[];
+}
+
 interface WorkspaceSymbolParams {
   query?: string;
 }
@@ -110,13 +121,16 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
               foldingRangeProvider: true,
               hoverProvider: true,
               codeActionProvider: true,
+              executeCommandProvider: {
+                commands: [CMD_SAVE_ATTACHMENT, CMD_GENERATE_DELIVERY_REPORT],
+              },
               completionProvider: {
                 resolveProvider: false,
               },
             },
             serverInfo: {
               name: 'email-ls',
-              version: '0.5.0',
+              version: '0.6.0',
             },
           });
         }
@@ -197,6 +211,51 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
           const actions =
             uri && text && p?.range ? buildCodeActions(uri, text, p.range) : [];
           transport.sendResponse(id, actions);
+        }
+        return;
+      }
+
+      case 'workspace/executeCommand': {
+        const p = params as ExecuteCommandParams;
+        const cmd = p?.command;
+        const args = Array.isArray(p?.arguments) ? p.arguments : [];
+        const uri = typeof args[0] === 'string' ? args[0] : '';
+        const text = uri ? documents.get(uri) : undefined;
+
+        if (cmd === CMD_SAVE_ATTACHMENT && uri && text) {
+          const range = args[1] as Range | undefined;
+          const result = await executeSaveAttachment(uri, text, range);
+          transport.sendNotification('window/showMessage', {
+            type: result.ok ? MessageType.Info : MessageType.Warning,
+            message: result.message,
+          });
+          if (id !== undefined) {
+            transport.sendResponse(id, result);
+          }
+          return;
+        }
+
+        if (cmd === CMD_GENERATE_DELIVERY_REPORT && uri && text) {
+          const result = await executeGenerateDeliveryReport(uri, text);
+          transport.sendNotification('window/showMessage', {
+            type: result.ok ? MessageType.Info : MessageType.Warning,
+            message: result.message,
+          });
+          if (result.ok && result.reportUri) {
+            transport.sendRequest('window/showDocument', {
+              uri: result.reportUri,
+              external: false,
+              takeFocus: true,
+            });
+          }
+          if (id !== undefined) {
+            transport.sendResponse(id, result);
+          }
+          return;
+        }
+
+        if (id !== undefined) {
+          transport.sendResponse(id, null);
         }
         return;
       }

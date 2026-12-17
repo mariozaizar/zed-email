@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
+### Added
+
+- **Save Attachment (`Email: Save Attachment`, `Cmd+.`)**: Extracts Base64, Quoted-Printable, or text attachments from the cursor's MIME part or selection to a sanitized, non-clobbering filename alongside the `.eml` file via `workspace/executeCommand` and notifies with the saved path.
+- **Delivery Report (`Email: See Delivery Report`, `Cmd+.`)**: Parses chronological `Received:` hops into `email-delivery-report.md` (fenced `eml` header summary, relay delay table with clock-skew warnings, Mermaid `pie` chart, and horizontal Mermaid `flowchart LR`) and opens it in Zed via `window/showDocument`.
+- **Anonymizer (`Email: Anonymize Email Addresses`, `Cmd+.`)**: 2-pass consistent identity replacement for email addresses and display names across headers and body mentions while preserving CRLF/LF line endings, ID/MIME headers, MIME boundaries, Base64 payloads, and system roles (`noreply`, `postmaster`, etc.).
+
 ## [0.5.0] - 2026-12-16
 
 ### Added
@@ -95,7 +103,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/mariozaizar/zed-email/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/mariozaizar/zed-email/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mariozaizar/zed-email/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mariozaizar/zed-email/compare/v0.2.2...v0.3.0

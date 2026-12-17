@@ -165,8 +165,8 @@
               Feature-rich email support for <span class="accent-text">Zed</span>
             </h1>
             <p class="hero-lead">
-              Built on Tree-sitter and open RFC standards for linear-time email highlighting,
-              embedded language injections, outline navigation, and code folding in Zed.
+              Built on Tree-sitter and the email-ls language server for linear-time email highlighting,
+              hover previews, in-place MIME decoders, attachment export, delivery reports, and anonymization in Zed.
             </p>
 
             <div class="hero-actions">
@@ -242,7 +242,7 @@
               Everything you need for raw emails
             </h2>
             <p class="features-subheading">
-              Incremental Tree-sitter parsing for .eml, .mbox, .mbx, .mboxz, .msg, and extensionless Maildir files.
+              Tree-sitter syntax highlighting and email-ls LSP tooling for .eml, .mbox, .mbx, .mboxz, .msg, and extensionless Maildir files.
             </p>
           </div>
           <div class="features-grid">
@@ -255,54 +255,7 @@
               </div>
               <h3 class="feature-title">RFC 5322 &amp; auth headers</h3>
               <p class="feature-desc">
-                Highlights core headers, folded continuations, DKIM/ARC/SPF security headers, custom X-* fields, URLs, and IPv4/IPv6 addresses.
-              </p>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="6" cy="6" r="3"></circle>
-                  <circle cx="18" cy="18" r="3"></circle>
-                  <path d="M8.59 7.51 15.42 16.49"></path>
-                  <circle cx="18" cy="6" r="3"></circle>
-                  <path d="M9 6h6"></path>
-                </svg>
-              </div>
-              <h3 class="feature-title">Structured Received: traces</h3>
-              <p class="feature-desc">
-                Parses from, by, via, with, id, and for relay hops with hostnames, IP addresses, comments, envelope recipients, and timestamps.
-              </p>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m5 8 6 6"></path>
-                  <path d="m4 14 6-6 2-3"></path>
-                  <path d="M2 5h12"></path>
-                  <path d="M7 2h1"></path>
-                  <path d="m22 22-5-10-5 10"></path>
-                  <path d="M14 18h6"></path>
-                </svg>
-              </div>
-              <h3 class="feature-title">RFC 2047 Encoded-Words</h3>
-              <p class="feature-desc">
-                Distinctly highlights delimiters, charsets, Base64/Q flags, and encoded payloads across internationalized headers.
-              </p>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="6" rx="1"></rect>
-                  <rect x="3" y="15" width="18" height="6" rx="1"></rect>
-                  <line x1="6" y1="12" x2="18" y2="12"></line>
-                </svg>
-              </div>
-              <h3 class="feature-title">Nested MIME multipart</h3>
-              <p class="feature-desc">
-                Tracks up to 8 nested boundary levels via a bounded-state C external scanner across preambles, parts, and epilogues.
+                Highlights headers, folded continuations, DKIM/ARC/SPF fields, Received: traces, RFC 2047 encoded-words, URLs, and IPs in linear time.
               </p>
             </article>
 
@@ -315,9 +268,9 @@
                   <polyline points="14 13 16 15 14 17"></polyline>
                 </svg>
               </div>
-              <h3 class="feature-title">Embedded injections</h3>
+              <h3 class="feature-title">Nested MIME &amp; injections</h3>
               <p class="feature-desc">
-                Automatically highlights HTML/AMP HTML, XML, JSON, Diff/Patch, and recursive message/rfc822 attached emails.
+                Tracks nested multipart boundaries with embedded highlighting for HTML/AMP HTML, XML, JSON, Diff/Patch, and message/rfc822 emails.
               </p>
             </article>
 
@@ -332,34 +285,81 @@
                   <line x1="3" y1="18" x2="3.01" y2="18"></line>
                 </svg>
               </div>
-              <h3 class="feature-title">Message outline</h3>
+              <h3 class="feature-title">Outline, folding &amp; Cmd+T</h3>
               <p class="feature-desc">
-                Jump straight to MBOX envelopes, Message-IDs, multipart containers, and individual MIME parts with Cmd+Shift+O.
+                Navigate Message-IDs, multiparts, and named attachments (Cmd+Shift+O), search Message-IDs workspace-wide (Cmd+T), and fold MBOX/MIME blocks.
               </p>
             </article>
 
             <article class="feature-card">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="7 15 12 20 17 15"></polyline>
-                  <polyline points="7 9 12 4 17 9"></polyline>
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
               </div>
-              <h3 class="feature-title">Folding &amp; reply quotes</h3>
+              <h3 class="feature-title">Rich hover previews</h3>
               <p class="feature-desc">
-                Collapse header blocks, MIME sections, Base64 payloads, and embedded bodies, plus toggle &gt; reply quotes with Cmd+/.
+                Hover timestamps for local &amp; relative time, RFC 2047 headers for Unicode, and Base64 blocks for decoded text or inline PNG/JPEG/GIF images.
               </p>
             </article>
 
             <article class="feature-card">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  <path d="m5 8 6 6"></path>
+                  <path d="m4 14 6-6 2-3"></path>
+                  <path d="M2 5h12"></path>
+                  <path d="M7 2h1"></path>
+                  <path d="m22 22-5-10-5 10"></path>
+                  <path d="M14 18h6"></path>
                 </svg>
               </div>
-              <h3 class="feature-title">Linear-time speed</h3>
+              <h3 class="feature-title">In-place MIME decoders</h3>
               <p class="feature-desc">
-                Incremental Tree-sitter parsing runs in linear time with zero regex backtracking, even on huge Base64 attachments.
+                Decode or encode Base64, charset-aware Quoted-Printable, and RFC 2047 encoded-words right in place via Cmd+. Code Actions with binary safeguards.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">Save attachments</h3>
+              <p class="feature-desc">
+                Extract Base64, Quoted-Printable, or text attachments from any MIME part to sanitized, non-clobbering files alongside your .eml message.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="18" cy="18" r="3"></circle>
+                  <path d="M8.59 7.51 15.42 16.49"></path>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <path d="M9 6h6"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Visual delivery reports</h3>
+              <p class="feature-desc">
+                Turn Received: headers into email-delivery-report.md with a relay delay table, clock-skew warnings, Mermaid pie chart, and delivery flowchart.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Safe anonymizer &amp; templates</h3>
+              <p class="feature-desc">
+                Consistently anonymize addresses and display names without corrupting MIME structure, plus insert live-timestamp email-template-* snippets.
               </p>
             </article>
           </div>

@@ -1,16 +1,16 @@
 # zed-email
 
-Feature-rich email support for the [Zed](https://zed.dev) text editor, built on **Tree-sitter** and open email standards.
+Feature-rich email support for the [Zed](https://zed.dev) text editor, built on **Tree-sitter**, **`email-ls` (LSP)**, and open RFC standards.
 
 ![zed-email preview](.github/social.png)
 
 ## Highlights
 
-- **RFC 5322 Headers & Folding**: Structured highlighting for header names, folded multiline headers, dates, Message-IDs, and email addresses (`Display Name <user@domain.com>`, quoted names, bare addresses).
-- **RFC 2047 Encoded-Words**: Distinct token highlighting for `=?charset?B|Q?encoded-text?=` tokens in headers (UTF-8, Windows-1251, etc.).
-- **Nested MIME Multipart Parsing**: Linear-time C external scanner tracking nested boundary stacks (`--boundary` / `--boundary--`), per-part headers, preambles, and epilogues.
-- **Embedded HTML Injection**: Automatic syntax highlighting for `text/html` MIME parts using Zed's built-in `html` grammar (including inline `<style>` CSS).
-- **Encoded Payloads & MBOX Archives**: Dedicated AST nodes for `base64`, `quoted-printable`, and multi-message `.mbox` archives (`From ` envelope separators), plus code folding for headers and MIME parts.
+- **RFC 5322, Auth & `Received:` Highlighting**: Structured highlighting for core headers, folded continuations, `DKIM`/`ARC`/`SPF` security headers, custom `X-*` fields, `Received:` relay traces, RFC 2047 encoded-words, URLs, and IPv4/IPv6 addresses.
+- **Nested MIME & Embedded Injections**: Linear-time C external scanner tracking nested boundary stacks (`--boundary` / `--boundary--`), with automatic highlighting for HTML/AMP HTML, XML, JSON, Diff/Patch, and recursive `message/rfc822` attached emails.
+- **Navigation, Folding & Templates (`email-ls`)**: Hierarchical `Cmd+Shift+O` outline (`Message-ID`, `Multipart`, `Part`, `Attachment` with filenames), cross-file `Message-ID` lookup (`Cmd+T`), LSP folding for MBOX/headers/MIME/Base64, and `email-template-*` snippets with live UTC timestamps.
+- **Rich Hover Previews**: Hover timestamps for local & relative time, RFC 2047 encoded-words for decoded Unicode, and Base64 blocks for decoded text (first 100 lines) or inline PNG/JPEG/GIF image previews with pixel dimensions.
+- **Interactive Code Actions (`Cmd+.`)**: Decode/Encode Base64 & Quoted-Printable in place, decode RFC 2047 encoded-words, save attachments, generate Mermaid delivery reports (`email-delivery-report.md`), and anonymize email addresses & names.
 
 See **[FEATURES.md](FEATURES.md)** for the complete feature guide and planned capabilities.
 
@@ -50,8 +50,8 @@ To enable `email-ls`'s hierarchical Document Outline (`Message-ID`, `Multipart`,
 
 - **Why Tree-sitter instead of TextMate/Sublime regex grammars?**
   Tree-sitter parses incrementally in linear time ($O(n)$) without catastrophic regex backtracking (ReDoS), even on huge Base64 attachments or malformed MIME payloads.
-- **Will there be Base64/Quoted-Printable/RFC 2047 decoding and diagnostics?**
-  Yes — interactive decoding code actions, diagnostics, hover docs, and completions are planned for future phases. See [ROADMAP.md](ROADMAP.md).
+- **How do I access Base64/Quoted-Printable decoding, Save Attachment, Delivery Reports, and Anonymizer?**
+  Press `Cmd+.` (macOS) or `Ctrl+.` (Linux/Windows) on any email buffer to open Zed's LSP Code Actions powered by `email-ls`. You can also toggle hover previews in Zed's `settings.json` under `lsp.email-ls.settings.hover.enabled`.
 
 ## References
 

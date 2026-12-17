@@ -1,9 +1,13 @@
+import { anonymizeEmailDocument } from './anonymizer.js';
+import { CMD_GENERATE_DELIVERY_REPORT, CMD_SAVE_ATTACHMENT } from './commands.js';
+import { parseEmailDocument } from './emailParser.js';
 import {
   decodeBase64Text,
   decodeEncodedWords,
   decodeQuotedPrintableText,
   encodeBase64Text,
   encodeQuotedPrintableText,
+  extractAttachmentFromDocument,
   getCharsetAtLine,
 } from './emailTransforms.js';
 import type { CodeAction, Range } from './lspTypes.js';
@@ -175,6 +179,52 @@ export function buildCodeActions(
         effectiveRange,
         encodeQuotedPrintableText(effectiveText)
       )
+    );
+  }
+
+  // 5. Save Attachment (when cursor/selection is on an attachment or extractable payload)
+  const selectedText = empty ? undefined : effectiveText;
+  const attachment = extractAttachmentFromDocument(documentText, range.start.line, selectedText);
+  if (attachment) {
+    actions.push({
+      title: `Email: Save Attachment ("${attachment.filename}")`,
+      kind: 'source',
+      command: {
+        title: `Email: Save Attachment ("${attachment.filename}")`,
+        command: CMD_SAVE_ATTACHMENT,
+        arguments: [uri, range],
+      },
+    });
+  }
+
+  // 6. See Delivery Report (when the email contains Received: headers)
+  const parsed = parseEmailDocument(documentText);
+  const firstMsg = parsed.messages[0];
+  const hasReceived = firstMsg?.headers.some((h) => h.normalizedName === 'received') ?? false;
+  if (hasReceived) {
+    actions.push({
+      title: 'Email: See Delivery Report',
+      kind: 'source',
+      command: {
+        title: 'Email: See Delivery Report',
+        command: CMD_GENERATE_DELIVERY_REPORT,
+        arguments: [uri],
+      },
+    });
+  }
+
+  // 7. Anonymize Email Addresses (selection or full document, direct WorkspaceEdit)
+  const anonRange: Range = empty
+    ? {
+        start: { line: 0, character: 0 },
+        end: { line: lines.length - 1, character: lines[lines.length - 1]?.length ?? 0 },
+      }
+    : range;
+  const anonSource = empty ? documentText : effectiveText;
+  const anonResult = anonymizeEmailDocument(anonSource);
+  if (anonResult.stats.addresses > 0 && anonResult.text !== anonSource) {
+    actions.push(
+      makeEditAction('Email: Anonymize Email Addresses', uri, anonRange, anonResult.text, 'source')
     );
   }
 

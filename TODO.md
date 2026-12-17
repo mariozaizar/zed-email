@@ -38,9 +38,9 @@ Tracking checklist for **`zed-email`** feature parity with `vscode-email` and Ze
   - [x] `Email: Decode Base64` (binary safeguard + smart block expansion) & `Email: Encode Base64` (76-char wrap)
   - [x] `Email: Decode Quoted-Printable` (charset-aware + soft-wrap expansion) & `Email: Encode Quoted-Printable`
   - [x] `Email: Decode Encoded-Words` (RFC 2047)
-- [ ] **Inspection & Export Tools (`v0.6.0`)**:
-  - [ ] `Email: Save Attachment` (non-clobbering save alongside `.eml` file)
-  - [ ] `Email: Generate Delivery Report` (`email-delivery-report.md` with delay table, Mermaid `pie` and `flowchart LR`)
-  - [ ] `Email: Anonymize Email Addresses` (2-pass consistent identity replacement)
+- [x] **Inspection & Export Tools (`v0.6.0`)**:
+  - [x] `Email: Save Attachment` (non-clobbering save alongside `.eml` file)
+  - [x] `Email: Generate Delivery Report` (`email-delivery-report.md` with delay table, Mermaid `pie` and `flowchart LR`)
+  - [x] `Email: Anonymize Email Addresses` (2-pass consistent identity replacement)
 - [ ] **Sanitized HTML Preview (`v0.7.0`)**:
   - [ ] `Email: Preview Contents in Browser` (sanitized HTML with `cid:` inline images, scripts stripped, remote images blocked by default)
