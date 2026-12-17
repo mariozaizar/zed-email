@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
+### Added
+
+- **Sanitized HTML Browser Preview (`Email: Preview Contents in Browser`, `Cmd+.`)**: Renders a sanitized standalone HTML preview (`email-ls/src/previewHtml.ts`) in the default browser via `window/showDocument` (`external: true`), stripping `<script>`, `<iframe>`, `<object>`, and `on*` handlers, resolving `cid:` inline images, listing attachment badges, and blocking remote HTTP/HTTPS images by default (configurable via `lsp.email-ls.settings.preview.allowRemoteImages`).
+
+### Changed
+
+- Updated `FEATURES.md`, `README.md`, `ROADMAP.md`, `TODO.md`, and `docs/index.html` to reflect complete `vscode-email` feature parity in `zed-email`.
+
 ## [0.6.0] - 2026-12-16
 
 ### Added
@@ -103,7 +113,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/mariozaizar/zed-email/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/mariozaizar/zed-email/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/mariozaizar/zed-email/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mariozaizar/zed-email/compare/v0.3.0...v0.4.0

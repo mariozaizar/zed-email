@@ -39,13 +39,25 @@ You can install and test `zed-email` locally right now using Zed's **Install Dev
    npm --prefix email-ls run build
    ```
 4. In Zed, open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) → run **`zed: extensions`** → click **Install Dev Extension** → select the `zed-email` directory.
-5. *(Recommended)* Enable LSP Document Symbols and LSP Folding Ranges for `Email` in your Zed `settings.json` (`Cmd+,` / `Ctrl+,`):
+5. *(Recommended)* Enable LSP Document Symbols and LSP Folding Ranges for `Email` (and optionally configure `email-ls` hover/preview defaults) in your Zed `settings.json` (`Cmd+,` / `Ctrl+,` → `zed: open settings file`):
    ```json
    {
      "languages": {
        "Email": {
          "document_symbols": "on",
          "document_folding_ranges": "on"
+       }
+     },
+     "lsp": {
+       "email-ls": {
+         "settings": {
+           "hover": {
+             "enabled": true
+           },
+           "preview": {
+             "allowRemoteImages": false
+           }
+         }
        }
      }
    }

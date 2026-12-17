@@ -2,8 +2,10 @@ import * as process from 'node:process';
 import { buildCodeActions } from './codeActions.js';
 import {
   CMD_GENERATE_DELIVERY_REPORT,
+  CMD_PREVIEW_IN_BROWSER,
   CMD_SAVE_ATTACHMENT,
   executeGenerateDeliveryReport,
+  executePreviewInBrowser,
   executeSaveAttachment,
 } from './commands.js';
 import { buildDocumentHover } from './hoverHelpers.js';
@@ -122,7 +124,11 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
               hoverProvider: true,
               codeActionProvider: true,
               executeCommandProvider: {
-                commands: [CMD_SAVE_ATTACHMENT, CMD_GENERATE_DELIVERY_REPORT],
+                commands: [
+                  CMD_SAVE_ATTACHMENT,
+                  CMD_GENERATE_DELIVERY_REPORT,
+                  CMD_PREVIEW_IN_BROWSER,
+                ],
               },
               completionProvider: {
                 resolveProvider: false,
@@ -130,7 +136,7 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
             },
             serverInfo: {
               name: 'email-ls',
-              version: '0.6.0',
+              version: '0.7.0',
             },
           });
         }
@@ -248,6 +254,25 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
               takeFocus: true,
             });
           }
+          if (id !== undefined) {
+            transport.sendResponse(id, result);
+          }
+          return;
+        }
+
+        if (cmd === CMD_PREVIEW_IN_BROWSER && uri && text) {
+          const result = await executePreviewInBrowser(uri, text, {
+            allowRemoteImages: settings.preview.allowRemoteImages,
+          });
+          transport.sendNotification('window/showMessage', {
+            type: MessageType.Info,
+            message: result.message,
+          });
+          transport.sendRequest('window/showDocument', {
+            uri: result.previewUri,
+            external: true,
+            takeFocus: true,
+          });
           if (id !== undefined) {
             transport.sendResponse(id, result);
           }

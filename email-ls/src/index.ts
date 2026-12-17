@@ -7,3 +7,4 @@ export * from './emailTransforms.js';
 export * from './hoverHelpers.js';
 export * from './lspTypes.js';
 export * from './navigation.js';
+export * from './previewHtml.js';

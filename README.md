@@ -10,7 +10,7 @@ Feature-rich email support for the [Zed](https://zed.dev) text editor, built on 
 - **Nested MIME & Embedded Injections**: Linear-time C external scanner tracking nested boundary stacks (`--boundary` / `--boundary--`), with automatic highlighting for HTML/AMP HTML, XML, JSON, Diff/Patch, and recursive `message/rfc822` attached emails.
 - **Navigation, Folding & Templates (`email-ls`)**: Hierarchical `Cmd+Shift+O` outline (`Message-ID`, `Multipart`, `Part`, `Attachment` with filenames), cross-file `Message-ID` lookup (`Cmd+T`), LSP folding for MBOX/headers/MIME/Base64, and `email-template-*` snippets with live UTC timestamps.
 - **Rich Hover Previews**: Hover timestamps for local & relative time, RFC 2047 encoded-words for decoded Unicode, and Base64 blocks for decoded text (first 100 lines) or inline PNG/JPEG/GIF image previews with pixel dimensions.
-- **Interactive Code Actions (`Cmd+.`)**: Decode/Encode Base64 & Quoted-Printable in place, decode RFC 2047 encoded-words, save attachments, generate Mermaid delivery reports (`email-delivery-report.md`), and anonymize email addresses & names.
+- **Interactive Code Actions (`Cmd+.`)**: Decode/Encode Base64 & Quoted-Printable in place, decode RFC 2047 encoded-words, save attachments, generate Mermaid delivery reports (`email-delivery-report.md`), anonymize email addresses & names, and preview sanitized HTML emails in your browser.
 
 See **[FEATURES.md](FEATURES.md)** for the complete feature guide and planned capabilities.
 
@@ -33,7 +33,7 @@ For prerequisites, grammar tooling, and local development details, see **[INSTAL
 
 ## Recommended Zed Settings
 
-To enable `email-ls`'s hierarchical Document Outline (`Message-ID`, `Multipart`, `Part`, `Attachment` with filenames, without injected HTML tags) and LSP code folding (MBOX messages, header blocks, MIME parts, and Base64 payloads), add the following to your Zed `settings.json` (`Cmd+,` / `Ctrl+,`):
+To enable `email-ls`'s hierarchical Document Outline (`Message-ID`, `Multipart`, `Part`, `Attachment` with filenames, without injected HTML tags) and LSP code folding (MBOX messages, header blocks, MIME parts, and Base64 payloads), plus configure optional `email-ls` hover and browser preview settings, add the following to your Zed `settings.json` (`Cmd+,` / `Ctrl+,` → `zed: open settings file`):
 
 ```json
 {
@@ -41,6 +41,18 @@ To enable `email-ls`'s hierarchical Document Outline (`Message-ID`, `Multipart`,
     "Email": {
       "document_symbols": "on",
       "document_folding_ranges": "on"
+    }
+  },
+  "lsp": {
+    "email-ls": {
+      "settings": {
+        "hover": {
+          "enabled": true
+        },
+        "preview": {
+          "allowRemoteImages": false
+        }
+      }
     }
   }
 }

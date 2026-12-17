@@ -54,6 +54,7 @@ Access context-aware email actions directly from Zed's Code Actions menu:
 - **`Email: Save Attachment`**: Extract Base64, Quoted-Printable, or text attachments from the enclosing MIME part or selection to a sanitized, non-clobbering filename alongside the `.eml` file.
 - **`Email: See Delivery Report`**: Parse chronological `Received:` hops into `email-delivery-report.md` complete with an `eml` header summary block, relay delay table (with clock-skew warnings), Mermaid `pie` chart, and horizontal Mermaid `flowchart LR`.
 - **`Email: Anonymize Email Addresses`**: 2-pass consistent identity replacement for email addresses and display names across headers and body mentions while preserving CRLF/LF line endings, ID/MIME headers, MIME boundaries, Base64 payloads, and system roles (`noreply`, `postmaster`, etc.).
+- **`Email: Preview Contents in Browser`**: Renders a sanitized standalone HTML preview in your default browser (strips `<script>`, `<iframe>`, `<object>`, and `on*` handlers; resolves `cid:` inline images; lists attachment badges; blocks external tracking-pixel images by default unless `lsp.email-ls.settings.preview.allowRemoteImages` is `true`).
 
 ## Performance & Safety
 
@@ -62,6 +63,5 @@ Access context-aware email actions directly from Zed's Code Actions menu:
 ## Planned Features
 
 See [ROADMAP.md](ROADMAP.md) for upcoming milestones:
-- **Sanitized HTML Preview (`v0.7.0`)**: `Email: Preview Contents in Browser` Code Action rendering sanitized HTML with `cid:` inline images and remote-image blocking by default.
 - **Zed Marketplace Release**: Public release on the official Zed Extensions Marketplace (`zed-industries/extensions`).
 - **Diagnostics & Ecosystem Extraction**: RFC header diagnostics, hover docs, and standalone `tree-sitter-email` / `email-ls` repositories.
