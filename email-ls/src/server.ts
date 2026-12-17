@@ -1,7 +1,8 @@
 import * as process from 'node:process';
+import { buildCodeActions } from './codeActions.js';
 import { buildDocumentHover } from './hoverHelpers.js';
 import { LspTransport } from './lspTransport.js';
-import type { JsonRpcRequest, Position } from './lspTypes.js';
+import type { JsonRpcRequest, Position, Range } from './lspTypes.js';
 import {
   buildDocumentSymbols,
   buildFoldingRanges,
@@ -50,6 +51,11 @@ interface TextDocumentParams {
 interface TextDocumentPositionParams {
   textDocument: { uri: string };
   position: Position;
+}
+
+interface CodeActionParams {
+  textDocument: { uri: string };
+  range: Range;
 }
 
 interface WorkspaceSymbolParams {
@@ -103,13 +109,14 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
               workspaceSymbolProvider: true,
               foldingRangeProvider: true,
               hoverProvider: true,
+              codeActionProvider: true,
               completionProvider: {
                 resolveProvider: false,
               },
             },
             serverInfo: {
               name: 'email-ls',
-              version: '0.4.0',
+              version: '0.5.0',
             },
           });
         }
@@ -178,6 +185,18 @@ const transport = new LspTransport(process.stdin, process.stdout, async (msg: Js
           const hover =
             text && p?.position ? buildDocumentHover(text, p.position) : null;
           transport.sendResponse(id, hover);
+        }
+        return;
+      }
+
+      case 'textDocument/codeAction': {
+        const p = params as CodeActionParams;
+        if (id !== undefined) {
+          const uri = p?.textDocument?.uri;
+          const text = uri ? documents.get(uri) : undefined;
+          const actions =
+            uri && text && p?.range ? buildCodeActions(uri, text, p.range) : [];
+          transport.sendResponse(id, actions);
         }
         return;
       }

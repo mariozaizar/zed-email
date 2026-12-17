@@ -34,11 +34,10 @@ Tracking checklist for **`zed-email`** feature parity with `vscode-email` and Ze
   - [x] Local time conversion with relative time (`Date:`, `Received:`, MBOX)
   - [x] RFC 2047 encoded-word Unicode preview (`=?charset?B|Q?...?=`)
   - [x] Base64 decoded text preview (first 100 lines, code-fence safe) and inline image preview (PNG/JPEG/GIF + dimensions & size)
-- [ ] **In-Place Transforms & Header Comment Toggling (`v0.5.0`)**:
-  - [ ] `Email: Decode Base64` (binary safeguard + smart block expansion) & `Email: Encode Base64` (76-char wrap)
-  - [ ] `Email: Decode Quoted-Printable` (charset-aware + soft-wrap expansion) & `Email: Encode Quoted-Printable`
-  - [ ] `Email: Decode Encoded-Words` (RFC 2047)
-  - [ ] `Email: Toggle Header Comment ( ... )` inside header blocks (complementing native `> ` body toggling)
+- [x] **In-Place Transforms (`v0.5.0`)**:
+  - [x] `Email: Decode Base64` (binary safeguard + smart block expansion) & `Email: Encode Base64` (76-char wrap)
+  - [x] `Email: Decode Quoted-Printable` (charset-aware + soft-wrap expansion) & `Email: Encode Quoted-Printable`
+  - [x] `Email: Decode Encoded-Words` (RFC 2047)
 - [ ] **Inspection & Export Tools (`v0.6.0`)**:
   - [ ] `Email: Save Attachment` (non-clobbering save alongside `.eml` file)
   - [ ] `Email: Generate Delivery Report` (`email-delivery-report.md` with delay table, Mermaid `pie` and `flowchart LR`)
