@@ -5,9 +5,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { generateDeliveryReportMarkdown } from './deliveryReport.js';
 import { extractAttachmentFromDocument } from './emailTransforms.js';
 import type { Range } from './lspTypes.js';
+import { buildEmailPreviewWebviewHtml } from './previewHtml.js';
 
 export const CMD_SAVE_ATTACHMENT = 'email.saveAttachment';
 export const CMD_GENERATE_DELIVERY_REPORT = 'email.generateDeliveryReport';
+export const CMD_PREVIEW_IN_BROWSER = 'email.previewInBrowser';
 
 function resolveOutputDirectory(documentUri: string): string {
   if (documentUri.startsWith('file://')) {
@@ -146,5 +148,50 @@ export async function executeGenerateDeliveryReport(
     reportPath: targetPath,
     reportUri: pathToFileURL(targetPath).toString(),
     message: `Generated delivery report at ${targetPath}`,
+  };
+}
+
+export interface PreviewExecutionResult {
+  ok: boolean;
+  previewPath: string;
+  previewUri: string;
+  message: string;
+}
+
+/**
+ * Render a sanitized standalone HTML preview of `documentText` (blocking
+ * scripts and remote images by default, resolving `cid:` inline images) into
+ * a temporary `.html` file and return its `file://` URI for `window/showDocument`.
+ */
+export async function executePreviewInBrowser(
+  documentUri: string,
+  documentText: string,
+  options?: { allowRemoteImages?: boolean; outputDir?: string }
+): Promise<PreviewExecutionResult> {
+  let title = 'Email';
+  if (documentUri.startsWith('file://')) {
+    try {
+      title = path.basename(fileURLToPath(documentUri));
+    } catch {
+      // Keep default title
+    }
+  }
+
+  const safeStem = title.replace(/[^A-Za-z0-9._-]+/g, '_').replace(/\.+$/, '') || 'email';
+  const outDir = options?.outputDir ?? os.tmpdir();
+  const previewPath = path.join(outDir, `zed-email-preview-${safeStem}.html`);
+  const html = buildEmailPreviewWebviewHtml(documentText, {
+    allowRemoteImages: options?.allowRemoteImages === true,
+    title,
+  });
+
+  await fs.writeFile(previewPath, html, 'utf8');
+  const previewUri = pathToFileURL(previewPath).toString();
+
+  return {
+    ok: true,
+    previewPath,
+    previewUri,
+    message: `Opened sanitized email preview: ${previewPath}`,
   };
 }

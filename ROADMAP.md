@@ -59,7 +59,7 @@ Finalize MVP polish and publish `zed-email` to the official Zed Extensions Marke
 - Finalize `extension.toml`, README, screenshots, and CI release verification
 - Submit PR adding `zed-email` as a submodule to `zed-industries/extensions`
 
-### Phase 4: `email-ls` LSP — `vscode-email` Feature Parity *(Planned — `v0.3.0`–`v0.7.0`)*
+### Phase 4: `email-ls` LSP — `vscode-email` Feature Parity *(Completed — `v0.3.0`–`v0.7.0`)*
 Add an editor-agnostic TypeScript/Node.js `email-ls` language server (initially in-repo, wired into `zed-email` via `zed_extension_api` and `zed::node_binary_path()`) bringing full `vscode-email` parity to Zed across incremental releases:
 - **Navigation & Dynamic Templates (`v0.3.0`)**: Hierarchical `textDocument/documentSymbol` (`Cmd+Shift+O`), cross-file `Message-ID` lookup via `workspace/symbol` (`Cmd+T`), and live-timestamp snippet completions (`textDocument/completion`)
 - **Hover Previews (`v0.4.0`)**: Timestamp Local + UTC + relative time, RFC 2047 encoded-word Unicode preview, and Base64 decoded text (first 100 lines) / image metadata

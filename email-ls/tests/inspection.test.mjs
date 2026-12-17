@@ -8,6 +8,7 @@ import {
   anonymizeEmailDocument,
   buildCodeActions,
   CMD_GENERATE_DELIVERY_REPORT,
+  CMD_PREVIEW_IN_BROWSER,
   CMD_SAVE_ATTACHMENT,
   generateDeliveryReportMarkdown,
 } from '../dist/lib.mjs';
@@ -89,6 +90,7 @@ test('email-ls stdio server executes Save Attachment and Generate Delivery Repor
     assert.deepEqual(init.capabilities.executeCommandProvider.commands, [
       CMD_SAVE_ATTACHMENT,
       CMD_GENERATE_DELIVERY_REPORT,
+      CMD_PREVIEW_IN_BROWSER,
     ]);
 
     // 1. Save Attachment (twice to verify non-clobbering -2 suffix)

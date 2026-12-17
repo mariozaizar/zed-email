@@ -1,5 +1,9 @@
 import { anonymizeEmailDocument } from './anonymizer.js';
-import { CMD_GENERATE_DELIVERY_REPORT, CMD_SAVE_ATTACHMENT } from './commands.js';
+import {
+  CMD_GENERATE_DELIVERY_REPORT,
+  CMD_PREVIEW_IN_BROWSER,
+  CMD_SAVE_ATTACHMENT,
+} from './commands.js';
 import { parseEmailDocument } from './emailParser.js';
 import {
   decodeBase64Text,
@@ -226,6 +230,19 @@ export function buildCodeActions(
     actions.push(
       makeEditAction('Email: Anonymize Email Addresses', uri, anonRange, anonResult.text, 'source')
     );
+  }
+
+  // 8. Preview Contents in Browser (sanitized HTML with cid: inline images)
+  if (firstMsg) {
+    actions.push({
+      title: 'Email: Preview Contents in Browser',
+      kind: 'source',
+      command: {
+        title: 'Email: Preview Contents in Browser',
+        command: CMD_PREVIEW_IN_BROWSER,
+        arguments: [uri],
+      },
+    });
   }
 
   return actions;
