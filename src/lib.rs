@@ -1,12 +1,9 @@
 use std::fs;
-use std::path::PathBuf;
 use zed_extension_api::{self as zed, settings::LspSettings, LanguageServerId, Result};
 
-const SERVER_ID: &str = "email-ls";
-const GITHUB_REPO: &str = "mariozaizar/zed-email";
-const RELEASE_ASSET_NAME: &str = "email-ls.cjs";
-const DEV_MARKER_REL: &str = "email-ls/package.json";
-const DEV_SCRIPT_REL: &str = "email-ls/dist/email-ls.cjs";
+const SERVER_ID: &str = "email-language-server";
+const GITHUB_REPO: &str = "mariozaizar/email-language-server";
+const RELEASE_ASSET_NAME: &str = "email-language-server.cjs";
 
 struct EmailExtension {
     cached_script_path: Option<String>,
@@ -16,17 +13,7 @@ impl EmailExtension {
     fn resolve_server_script(
         &mut self,
         language_server_id: &LanguageServerId,
-        worktree: &zed::Worktree,
     ) -> Result<String> {
-        // Local dev checkout support: check tracked package.json (dist/ is gitignored)
-        if worktree.read_text_file(DEV_MARKER_REL).is_ok() {
-            let dev_path = PathBuf::from(worktree.root_path())
-                .join(DEV_SCRIPT_REL)
-                .to_string_lossy()
-                .to_string();
-            return Ok(dev_path);
-        }
-
         if let Some(path) = &self.cached_script_path {
             if fs::metadata(path).map_or(false, |m| m.is_file()) {
                 return Ok(path.clone());
@@ -52,7 +39,7 @@ impl EmailExtension {
             .find(|a| a.name == RELEASE_ASSET_NAME)
             .ok_or_else(|| format!("no release asset named {RELEASE_ASSET_NAME} found"))?;
 
-        let version_dir = format!("email-ls-{}", release.version);
+        let version_dir = format!("email-language-server-{}", release.version);
         let script_rel = format!("{version_dir}/{RELEASE_ASSET_NAME}");
 
         if !fs::metadata(&script_rel).map_or(false, |m| m.is_file()) {
@@ -118,7 +105,7 @@ impl zed::Extension for EmailExtension {
             });
         }
 
-        let script_path = self.resolve_server_script(language_server_id, worktree)?;
+        let script_path = self.resolve_server_script(language_server_id)?;
         Ok(zed::Command {
             command: zed::node_binary_path()?,
             args: vec![script_path, "--stdio".to_string()],

@@ -1,6 +1,6 @@
 # Features
 
-This guide documents the currently implemented capabilities of `zed-email` (powered by **Tree-sitter** and the built-in **`email-ls`** language server) and summarizes upcoming work tracked in [TODO.md](TODO.md).
+This guide documents the currently implemented capabilities of `zed-email` (powered by **Tree-sitter** and the built-in **`email-language-server`** language server) and summarizes upcoming work tracked in [TODO.md](TODO.md).
 
 ## Supported File Formats
 
@@ -29,7 +29,7 @@ This guide documents the currently implemented capabilities of `zed-email` (powe
 - **iCalendar (`text/calendar`)**: Injects `ical` into `calendar_body` parts (activates automatically when Zed's **iCal** extension is installed).
 - **Attached Emails (`message/rfc822`)**: Recursively injects `email` into `rfc822_body` parts for full header, multipart, and HTML highlighting inside forwarded emails.
 
-## Navigation, Folding & Authoring (`email-ls` + Queries + Snippets)
+## Navigation, Folding & Authoring (`email-language-server` + Queries + Snippets)
 
 - **Hierarchical Document Outline (`Cmd+Shift+O`)**: Jump straight to `Message-ID`, `Multipart`, `Part`, `Attachment` (including filenames), embedded `message/rfc822` emails, and MBOX `Message N` trees — without injected HTML tag clutter (enable `"document_symbols": "on"` for `"Email"` in Zed's `settings.json`).
 - **Cross-File `Message-ID` Lookup (`Cmd+T`)**: Search across all `.eml`, `.msg`, `.mbx`, `.mbox`, and `.mboxz` files in your workspace using a fast capped header-only scanner.
@@ -37,15 +37,15 @@ This guide documents the currently implemented capabilities of `zed-email` (powe
 - **Email Authoring Snippets & Dynamic Templates**: Type `email-template-plain-text`, `email-template-html`, or `email-template-multipart` to insert ready-to-test email templates with interactive tabstops, live RFC 5322 UTC `Date:` headers, and unique `Message-ID:` values.
 - **Reply-Quote Comment Toggling (`Cmd+/`)**: Toggle `> ` reply quoting directly via `line_comments = ["> "]`.
 
-## Hover Previews (`email-ls`)
+## Hover Previews (`email-language-server`)
 
-Hover tooltips can be toggled via `lsp.email-ls.settings.hover.enabled` (enabled by default):
+Hover tooltips can be toggled via `lsp.email-language-server.settings.hover.enabled` (enabled by default):
 
 - **Timestamp Hover**: Hover over `Date:`, `Received:`, or MBOX timestamps to see the local time and relative time (e.g., *2 hours ago*).
 - **RFC 2047 Encoded-Word Hover**: Hover over `=?charset?B|Q?...?=` sequences to preview decoded Unicode text along with charset and encoding metadata.
 - **Base64 Block Hover**: Hover over Base64 payloads to preview decoded text (first 100 lines, charset-aware, code-fence escaped), inline images (PNG, JPEG, GIF up to 1 MB with parsed pixel dimensions & byte size), or binary payload notices right at your cursor.
 
-## Code Actions (`Cmd+.` / `Ctrl+.` via `email-ls`)
+## Code Actions (`Cmd+.` / `Ctrl+.` via `email-language-server`)
 
 Access context-aware email actions directly from Zed's Code Actions menu:
 
@@ -55,7 +55,7 @@ Access context-aware email actions directly from Zed's Code Actions menu:
 - **`Email: Save Attachment`**: Extract Base64, Quoted-Printable, or text attachments from the enclosing MIME part or selection to a sanitized, non-clobbering filename alongside the `.eml` file.
 - **`Email: See Delivery Report`**: Parse chronological `Received:` hops into `email-delivery-report.md` complete with an `eml` header summary block, relay delay table (with clock-skew warnings), Mermaid `pie` chart, and horizontal Mermaid `flowchart LR`.
 - **`Email: Anonymize Email Addresses`**: 2-pass consistent identity replacement for email addresses and display names across headers and body mentions while preserving CRLF/LF line endings, ID/MIME headers, MIME boundaries, Base64 payloads, and system roles (`noreply`, `postmaster`, etc.).
-- **`Email: Preview Contents in Browser`**: Renders a sanitized standalone HTML preview in your default browser (strips `<script>`, `<iframe>`, `<object>`, and `on*` handlers; resolves `cid:` inline images; lists attachment badges; blocks external tracking-pixel images by default unless `lsp.email-ls.settings.preview.allowRemoteImages` is `true`).
+- **`Email: Preview Contents in Browser`**: Renders a sanitized standalone HTML preview in your default browser (strips `<script>`, `<iframe>`, `<object>`, and `on*` handlers; resolves `cid:` inline images; lists attachment badges; blocks external tracking-pixel images by default unless `lsp.email-language-server.settings.preview.allowRemoteImages` is `true`).
 
 ## Performance & Safety
 
@@ -65,4 +65,4 @@ Access context-aware email actions directly from Zed's Code Actions menu:
 
 See [TODO.md](TODO.md) for upcoming enhancements:
 - **Zed Marketplace Release**: Public release on the official Zed Extensions Marketplace (`zed-industries/extensions`).
-- **Diagnostics & Ecosystem Extraction**: RFC header diagnostics, hover docs, and standalone `tree-sitter-email` / `email-ls` repositories.
+- **Diagnostics & Ecosystem Extraction**: RFC header diagnostics, hover docs, and standalone `tree-sitter-email` / `email-language-server` repositories.

@@ -4,32 +4,30 @@ This document provides operational context, technical constraints, testing proto
 
 ## Project Overview
 
-`zed-email` is a [Zed](https://zed.dev) editor extension providing syntax highlighting, embedded HTML injection, and code folding for raw email files (`.eml`, `.mbox`, `.mbx`, `.msg`) based on **RFC 5322**, **RFC 2045–2049 (MIME)**, and **RFC 2047 (Encoded-Words)**.
+`zed-email` is a thin [Zed](https://zed.dev) editor extension providing syntax highlighting, embedded language injections, snippets, and LSP integration for raw email files (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) based on **RFC 5322**, **RFC 2045–2049 (MIME)**, and **RFC 2047 (Encoded-Words)**.
 
-The Tree-sitter grammar lives in `tree-sitter-email/` and the TypeScript/Node.js LSP server lives in `email-ls/` inside this repository, ready for future extraction into standalone repositories (see `TODO.md`).
+The grammar and LSP server live in their own standalone repositories:
+- **[`mariozaizar/tree-sitter-email`](https://github.com/mariozaizar/tree-sitter-email)**: Linear-time Tree-sitter grammar and Wasm-compatible C external scanner.
+- **[`mariozaizar/email-language-server`](https://github.com/mariozaizar/email-language-server)**: Zero-runtime-dependency TypeScript/Node.js LSP server (`email-language-server.cjs` downloaded from GitHub Releases).
 
 ### Key Components
 
-- `extension.toml`: Zed extension manifest (`id = "email"`, `schema_version = 1`) and `[grammars.email]` registration (`path = "tree-sitter-email"`).
+- `extension.toml`: Zed extension manifest (`id = "email"`, `schema_version = 1`), `[grammars.email]` pointing to `mariozaizar/tree-sitter-email`, `[language_servers.email-language-server]`, and `snippets`.
+- `Cargo.toml` & `src/lib.rs`: Rust Wasm (`wasm32-wasip2`) extension shim using `zed_extension_api` to launch `email-language-server` via user `binary` settings, `PATH`, or GitHub Release download.
 - `languages/email/`:
-  - `config.toml`: Language metadata, file suffixes (`eml`, `mbox`, `mbx`, `msg`), and `first_line_pattern`.
+  - `config.toml`: Language metadata, file suffixes (`eml`, `mbox`, `mbx`, `mboxz`, `msg`), and `first_line_pattern`.
   - `highlights.scm`: Standard Zed Tree-sitter syntax highlight captures.
-  - `injections.scm`: Injects Zed's built-in `html` grammar into `html_body` nodes.
-  - `folds.scm`: Code folding rules for headers, MIME parts, HTML bodies, and Base64 blocks.
-- `tree-sitter-email/`: Isolated Tree-sitter grammar package (`grammar.js`, generated `src/parser.c`, C external scanner `src/scanner.c`, and corpus tests in `test/corpus/`).
-- `fixtures/`: Sample `.eml` and `.mbox` files for local verification in Zed.
+  - `injections.scm`: Embedded injections for HTML, XML, JSON, Diff, iCalendar, and recursive `message/rfc822`.
+  - `folds.scm` & `outline.scm`: Fallback Tree-sitter folding and outline queries.
+- `snippets/email.json`: Language-scoped email authoring snippets.
 - `docs/`: Zero-dependency GitHub Pages promotional landing page (`https://mariozaizar.github.io/zed-email/`).
 - `grammars/` *(gitignored)*: Reserved exclusively for Zed's own extension build/clone cache when compiling `[grammars.email]` to WebAssembly. **Never** store tracked source files under `grammars/`.
 
-### Technical Constraints & Testing Protocol
+### Verification Protocol
 
-- **Linear-time & CodeQL-clean regexes**: Design idiomatic Tree-sitter rules and bounded-state C scanner logic — do not port TextMate/Sublime backtracking regexes. Keep alternations inside repeated regexes in `grammar.js` strictly disjoint (no overlapping character classes or nested quantifiers) so CodeQL's `js/redos` check stays green.
-- **Wasm scanner compatibility**: Zed compiles `tree-sitter-email/src/scanner.c` to WebAssembly via `wasi-sdk`. Avoid non-exported libc imports such as `<ctype.h>` (`tolower`, `isalpha`, etc.) — use pure ASCII helpers and standard headers (`<stdbool.h>`, `<stdint.h>`, `<stdlib.h>`, `<string.h>`).
-- **Required checks after grammar or query edits**:
-  1. `cd tree-sitter-email && ./node_modules/.bin/tree-sitter generate && ./node_modules/.bin/tree-sitter test`
-  2. Parse fixtures with zero errors: `./node_modules/.bin/tree-sitter parse --quiet ../fixtures/emails/*/*`
-  3. Validate queries: `./node_modules/.bin/tree-sitter query ../languages/email/highlights.scm ../fixtures/emails/multipart/nested_multipart.eml` (and `injections.scm`, `folds.scm`, `outline.scm`).
-  4. Commit generated `src/` files and update `[grammars.email].rev` in `extension.toml` before testing via Zed's **Install Dev Extension** / **Rebuild**.
+- Run `cargo check --target wasm32-wasip2` after editing `src/lib.rs` or `Cargo.toml`.
+- Ensure `extension.toml` never uses a local `file://` URL for `[grammars.email].repository`.
+- Manually test the exact commit in Zed via **Install Dev Extension** before submitting updates to `zed-industries/extensions`.
 
 ## Pull Request & Contribution Rules
 
@@ -38,11 +36,6 @@ The Tree-sitter grammar lives in `tree-sitter-email/` and the TypeScript/Node.js
 - **Focused Scope**: Keep changes focused on a single feature, scope fix, or enhancement.
 - **Changelog & Full Release Preparation**:
   - AI agents **must** do all the work required to prepare a complete release in their PRs.
-  - Determine and propose the appropriate [Semantic Versioning](https://semver.org/) bump based on the scope of changes:
-    - **Patch** (`0.3.x` -> `0.3.x+1`): Backwards-compatible bug fixes, test additions, documentation updates, or refactoring.
-    - **Minor** (`0.3.x` -> `0.4.0`): Backwards-compatible new features, new header grammars, or new plugin capabilities.
-    - **Major** (`0.3.x` -> `1.0.0`): Breaking changes, major architectural migrations, or dropped platform/editor support.
-  - Stage the proposed version directly in `CHANGELOG.md` with today's date in `YYYY-MM-DD` (e.g., `## [0.3.4] - 2026-11-29`), document all added/changed/fixed features under standard subheadings with PR links, and update the comparison links at the bottom of `CHANGELOG.md`.
-  - Keep these entries synchronized and accurate as the PR evolves across commits and reviews.
-  - *Note*: Agents propose the version and stage the release notes; the maintainer reviews and merges the PR. Merging into `master` automatically triggers `.github/workflows/release.yml`, which tags the commit and publishes the GitHub Release.
+  - Determine and propose the appropriate [Semantic Versioning](https://semver.org/) bump in `extension.toml`, `Cargo.toml`, `Cargo.lock`, and `CHANGELOG.md`.
+  - Stage the proposed version directly in `CHANGELOG.md` with today's date in `YYYY-MM-DD`, document all added/changed/fixed items under standard subheadings, and update the comparison links at the bottom of `CHANGELOG.md`.
 - **Security**: Never file public issues or PRs for security vulnerabilities or ReDoS exploits. Refer to `SECURITY.md` for private disclosure via GitHub Security Advisories.

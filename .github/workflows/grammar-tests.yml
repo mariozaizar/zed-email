@@ -15,88 +15,23 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  test:
-    name: Tree-sitter Grammar & Query Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: tree-sitter-email/package-lock.json
-
-      - name: Install tree-sitter-cli
-        run: npm --prefix tree-sitter-email ci
-
-      - name: Check extension manifest and Wasm scanner constraints
-        run: |
-          if grep -q 'file://' extension.toml; then
-            echo "::error::extension.toml must not reference a local file:// grammar repository URL."
-            exit 1
-          fi
-          if grep -q '<ctype\.h>' tree-sitter-email/src/scanner.c; then
-            echo "::error::tree-sitter-email/src/scanner.c must not include <ctype.h> (incompatible with Zed Wasm runtime)."
-            exit 1
-          fi
-
-      - name: Generate parser and run corpus tests
-        working-directory: tree-sitter-email
-        run: |
-          ./node_modules/.bin/tree-sitter generate
-          ./node_modules/.bin/tree-sitter test
-          node --test test/stress.mjs
-
-      - name: Parse email fixtures
-        working-directory: tree-sitter-email
-        run: |
-          shopt -s nullglob globstar
-          files=(../fixtures/**/*.eml ../fixtures/**/*.mbox ../fixtures/**/*.mbx ../fixtures/**/*.msg)
-          if [ ${#files[@]} -gt 0 ]; then
-            ./node_modules/.bin/tree-sitter parse --quiet "${files[@]}"
-          fi
-
-      - name: Validate Zed queries
-        working-directory: tree-sitter-email
-        run: |
-          SAMPLE="../fixtures/emails/multipart/nested_multipart.eml"
-          if [ ! -f "$SAMPLE" ]; then
-            SAMPLE="$(find ../fixtures -type f \( -name '*.eml' -o -name '*.mbox' \) | head -n 1)"
-          fi
-          ./node_modules/.bin/tree-sitter query ../languages/email/highlights.scm "$SAMPLE" > /dev/null
-          ./node_modules/.bin/tree-sitter query ../languages/email/injections.scm "$SAMPLE" > /dev/null
-          ./node_modules/.bin/tree-sitter query ../languages/email/folds.scm "$SAMPLE" > /dev/null
-          ./node_modules/.bin/tree-sitter query ../languages/email/outline.scm "$SAMPLE" > /dev/null
-
-  email-ls:
-    name: email-ls LSP Build & Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: email-ls/package-lock.json
-
-      - name: Install dependencies
-        run: npm --prefix email-ls ci
-
-      - name: Build and run tests
-        run: npm --prefix email-ls test
-
   wasm-extension:
     name: Zed Wasm Extension Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Validate extension manifest
+        run: |
+          if grep -q 'file://' extension.toml; then
+            echo "::error::extension.toml must not reference a local file:// grammar repository URL."
+            exit 1
+          fi
+          if ! grep -q 'repository = "https://github.com/mariozaizar/tree-sitter-email"' extension.toml; then
+            echo "::error::extension.toml must reference https://github.com/mariozaizar/tree-sitter-email."
+            exit 1
+          fi
 
       - name: Set up Rust (wasm32-wasip2)
         run: rustup target add wasm32-wasip2

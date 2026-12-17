@@ -1,6 +1,6 @@
 id = "email"
 name = "Email"
-version = "1.0.0"
+version = "1.1.0"
 schema_version = 1
 authors = ["Mario Zaizar"]
 description = "Email support for Zed (EML, MBOX, MBX, MSG, MIME, RFC 5322)"
@@ -8,10 +8,9 @@ repository = "https://github.com/mariozaizar/zed-email"
 snippets = ["./snippets/email.json"]
 
 [grammars.email]
-repository = "https://github.com/mariozaizar/zed-email"
-rev = "dc73c477641bdc2bf0429a6a14fe84afc85f676f"
-path = "tree-sitter-email"
+repository = "https://github.com/mariozaizar/tree-sitter-email"
+rev = "9ce125db9edbc94c374a994838033f62a5dd1fd8"
 
-[language_servers.email-ls]
+[language_servers.email-language-server]
 name = "Email Language Server"
 languages = ["Email"]
