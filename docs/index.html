@@ -39,44 +39,36 @@
   <body>
     <header class="site-header">
       <div class="container nav-bar">
-        <a class="brand" href="./">
-          <img
-            class="brand-icon theme-img-light"
-            src="https://mariozaizar.github.io/mariozaizar/images/light.png"
-            alt=""
-            width="32"
-            height="32"
-            decoding="async"
+        <div class="brand">
+          <a
+            class="brand-avatar-link"
+            href="https://mariozaizar.github.io/mariozaizar/"
+            title="Mario Zaizar"
+            aria-label="Mario Zaizar"
           >
-          <img
-            class="brand-icon theme-img-dark"
-            src="https://mariozaizar.github.io/mariozaizar/images/dark.png"
-            alt=""
-            width="32"
-            height="32"
-            decoding="async"
-          >
-          <span class="brand-name">zed-email</span>
-        </a>
+            <img
+              class="brand-icon theme-img-light"
+              src="https://mariozaizar.github.io/mariozaizar/images/light.png"
+              alt=""
+              width="32"
+              height="32"
+              decoding="async"
+            >
+            <img
+              class="brand-icon theme-img-dark"
+              src="https://mariozaizar.github.io/mariozaizar/images/dark.png"
+              alt=""
+              width="32"
+              height="32"
+              decoding="async"
+            >
+          </a>
+          <a class="brand-name" href="./">zed-email</a>
+        </div>
 
         <nav class="nav-actions" aria-label="Primary">
           <div class="nav-links">
-            <a
-              class="nav-link"
-              href="https://github.com/mariozaizar/zed-email/blob/master/INSTALL.md"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get Started
-            </a>
-            <a
-              class="nav-link"
-              href="https://github.com/mariozaizar/zed-email/blob/master/CHANGELOG.md"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              News
-            </a>
+            <a class="nav-link" href="#ecosystem">Get Started</a>
             <a
               class="nav-sponsor"
               href="https://github.com/sponsors/mariozaizar"
@@ -149,8 +141,6 @@
             <a
               class="icon-button"
               href="https://github.com/mariozaizar/zed-email"
-              target="_blank"
-              rel="noopener noreferrer"
               aria-label="GitHub repository"
               title="GitHub repository"
             >
@@ -173,26 +163,24 @@
               Feature-rich email support for <span class="accent-text">Zed</span>
             </h1>
             <p class="hero-lead">
-              Built on Tree-sitter and the email-ls language server for linear-time email highlighting,
+              Built on tree-sitter-email and email-language-server for linear-time email highlighting,
               hover previews, in-place MIME decoders, attachment export, delivery reports, and anonymization in Zed.
             </p>
 
             <div class="hero-actions">
               <a
                 class="button button-primary"
-                href="https://github.com/mariozaizar/zed-email/blob/master/INSTALL.md"
+                href="https://zed.dev/extensions?query=Email"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Install Dev Extension
+                Zed Extensions
               </a>
               <a
                 class="button button-secondary"
-                href="https://github.com/mariozaizar/zed-email/blob/master/FEATURES.md"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://github.com/mariozaizar/zed-email/blob/master/INSTALL.md"
               >
-                View Features
+                Install Dev Extension
               </a>
             </div>
 
@@ -225,7 +213,7 @@
                 src="images/light.png"
                 alt="zed-email Tree-sitter syntax highlighting in Zed light theme"
                 width="3164"
-                height="1936"
+                height="1916"
                 decoding="async"
                 fetchpriority="high"
               >
@@ -234,9 +222,17 @@
                 src="images/dark.png"
                 alt="zed-email Tree-sitter syntax highlighting in Zed dark theme"
                 width="3164"
-                height="1936"
+                height="1916"
                 decoding="async"
                 fetchpriority="high"
+              >
+              <img
+                class="screenshot-app-badge"
+                src="images/app.png"
+                alt=""
+                width="68"
+                height="68"
+                decoding="async"
               >
             </button>
           </div>
@@ -250,7 +246,7 @@
               Everything you need for raw emails
             </h2>
             <p class="features-subheading">
-              Tree-sitter syntax highlighting and email-ls LSP tooling for .eml, .mbox, .mbx, .mboxz, .msg, and extensionless Maildir files.
+              Tree-sitter syntax highlighting and email-language-server LSP tooling for .eml, .mbox, .mbx, .mboxz, .msg, and extensionless Maildir files.
             </p>
           </div>
           <div class="features-grid">
@@ -376,12 +372,67 @@
             <a
               class="features-more-link"
               href="https://github.com/mariozaizar/zed-email/blob/master/FEATURES.md"
-              target="_blank"
-              rel="noopener noreferrer"
             >
               <span>Explore the full feature list</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="ecosystem" class="ecosystem" aria-labelledby="ecosystem-heading">
+        <div class="container">
+          <div class="features-header ecosystem-header">
+            <h2 id="ecosystem-heading" class="features-heading">
+              Part of the Email Toolkit ecosystem
+            </h2>
+            <p class="features-subheading">
+              Three focused components working together—zed-email brings tree-sitter-email and email-language-server into Zed out of the box.
+            </p>
+          </div>
+
+          <div class="ecosystem-grid">
+            <article class="ecosystem-card">
+              <span class="ecosystem-badge">Grammar &amp; Queries</span>
+              <h3 class="feature-title">tree-sitter-email</h3>
+              <p class="feature-desc">
+                Grammar, Wasm-ready C external scanner, and editor queries for fast syntax trees, highlighting, and embedded injections.
+              </p>
+              <a
+                class="ecosystem-link"
+                href="https://mariozaizar.github.io/tree-sitter-email/"
+              >
+                Explore grammar &rarr;
+              </a>
+            </article>
+
+            <article class="ecosystem-card">
+              <span class="ecosystem-badge">Language Server</span>
+              <h3 class="feature-title">email-language-server</h3>
+              <p class="feature-desc">
+                Editor-agnostic LSP server adding outline navigation, LSP folding, hover previews, in-place decoders, attachment export, and delivery reports.
+              </p>
+              <a
+                class="ecosystem-link"
+                href="https://mariozaizar.github.io/email-language-server/"
+              >
+                Explore LSP server &rarr;
+              </a>
+            </article>
+
+            <article class="ecosystem-card ecosystem-card-active">
+              <span class="ecosystem-badge">This repository</span>
+              <h3 class="feature-title">zed-email</h3>
+              <p class="feature-desc">
+                Thin Zed editor extension that wires tree-sitter-email, email-language-server, and authoring snippets together out of the box.
+              </p>
+              <a
+                class="ecosystem-link"
+                href="https://mariozaizar.github.io/zed-email/"
+              >
+                Visit zed-email &rarr;
+              </a>
+            </article>
           </div>
         </div>
       </section>
@@ -393,30 +444,17 @@
           &copy; 2026
           <a
             href="https://mariozaizar.github.io/mariozaizar/"
-            target="_blank"
-            rel="noopener noreferrer"
           >Mario Zaizar</a>
           &middot;
           <a
             href="https://github.com/mariozaizar/zed-email/blob/master/LICENSE.md"
-            target="_blank"
-            rel="noopener noreferrer"
           >MIT License</a>
         </p>
         <div class="footer-links">
           <a
             href="https://github.com/mariozaizar/zed-email"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             GitHub
-          </a>
-          <a
-            href="https://github.com/mariozaizar/zed-email/blob/master/CONTRIBUTING.md"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get Involved
           </a>
         </div>
       </div>
@@ -457,7 +495,7 @@
           src="images/light.png"
           alt="zed-email Tree-sitter syntax highlighting in Zed light theme (full resolution)"
           width="3164"
-          height="1936"
+          height="1916"
           loading="lazy"
           decoding="async"
         >
@@ -466,7 +504,7 @@
           src="images/dark.png"
           alt="zed-email Tree-sitter syntax highlighting in Zed dark theme (full resolution)"
           width="3164"
-          height="1936"
+          height="1916"
           loading="lazy"
           decoding="async"
         >

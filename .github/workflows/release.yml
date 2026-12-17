@@ -130,13 +130,6 @@ jobs:
             git push origin "$TAG"
           fi
 
-      - name: Build email-ls release bundle
-        if: steps.vars.outputs.skip != 'true'
-        run: |
-          npm --prefix email-ls ci
-          npm --prefix email-ls run build
-          sha256sum email-ls/dist/email-ls.cjs > email-ls/dist/email-ls.cjs.sha256
-
       - name: Publish GitHub Release
         if: steps.vars.outputs.skip != 'true'
         env:
@@ -144,13 +137,10 @@ jobs:
           TAG: ${{ steps.vars.outputs.tag }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists. Updating notes and assets..."
+            echo "Release $TAG already exists. Updating notes..."
             gh release edit "$TAG" --notes-file RELEASE_NOTES.md
-            gh release upload "$TAG" email-ls/dist/email-ls.cjs email-ls/dist/email-ls.cjs.sha256 --clobber
           else
             gh release create "$TAG" \
-              email-ls/dist/email-ls.cjs \
-              email-ls/dist/email-ls.cjs.sha256 \
               --title "$TAG" \
               --notes-file RELEASE_NOTES.md
           fi

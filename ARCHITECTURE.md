@@ -11,13 +11,13 @@ This document outlines the architecture and vision for building a modern, **edit
 
 ## Architecture Vision
 
-Instead of maintaining separate regex grammars and editor-specific plugins (as required for Atom/Pulsar in [`language-eml`](https://github.com/mariozaizar/language-eml), Sublime Text 4 in [`email.sublime-syntax`](https://github.com/mariozaizar/email.sublime-syntax), and VS Code in [`vscode-email`](https://github.com/mariozaizar/vscode-email)), the core logic is cleanly isolated inside `zed-email` (`tree-sitter-email/` + `email-ls/`) so it can later be extracted into standalone repositories without friction:
+Instead of maintaining separate regex grammars and editor-specific plugins (as required for Atom/Pulsar in [`language-eml`](https://github.com/mariozaizar/language-eml), Sublime Text 4 in [`email.sublime-syntax`](https://github.com/mariozaizar/email.sublime-syntax), and VS Code in [`vscode-email`](https://github.com/mariozaizar/vscode-email)), the core logic is cleanly isolated inside `zed-email` (`tree-sitter-email/` + `email-language-server/`) so it can later be extracted into standalone repositories without friction:
 
 ```mermaid
 flowchart TD
     subgraph Core["Editor-Agnostic Core"]
         TS["tree-sitter-email<br/>(Grammar + Corpus Tests)"]
-        LSP["email-ls<br/>(LSP Server: Navigation, Hovers, Decoders, Export)"]
+        LSP["email-language-server<br/>(LSP Server: Navigation, Hovers, Decoders, Export)"]
     end
 
     subgraph Editors["Thin Editor Integrations"]
@@ -44,5 +44,5 @@ flowchart TD
 - **`tree-sitter-email/`**: Linear-time Tree-sitter grammar and Wasm-safe C external scanner (`src/scanner.c`, bounded 8-level MIME boundary stack) with corpus and stress tests.
 - **`languages/email/`**: Zed language config (`config.toml`) and Tree-sitter queries (`highlights.scm`, `injections.scm`, `folds.scm`, `outline.scm`).
 - **`snippets/email.json`**: Native Zed email authoring snippets (`email-template-plain-text`, `email-template-html`, `email-template-multipart`).
-- **`email-ls/`**: Zero-runtime-dependency TypeScript/Node.js LSP server (`dist/email-ls.cjs`) providing hierarchical `documentSymbol`, `foldingRange`, cross-file `workspace/symbol`, dynamic `completion`, cursor-anchored `hover`, and `codeAction` / `executeCommand` workflows.
-- **`Cargo.toml` & `src/lib.rs`**: Thin Rust Wasm (`wasm32-wasip2`) extension shim using `zed_extension_api` to launch `email-ls` via Zed's managed Node.js runtime (`zed::node_binary_path()`).
+- **`email-language-server/`**: Zero-runtime-dependency TypeScript/Node.js LSP server (`dist/email-language-server.cjs`) providing hierarchical `documentSymbol`, `foldingRange`, cross-file `workspace/symbol`, dynamic `completion`, cursor-anchored `hover`, and `codeAction` / `executeCommand` workflows.
+- **`Cargo.toml` & `src/lib.rs`**: Thin Rust Wasm (`wasm32-wasip2`) extension shim using `zed_extension_api` to launch `email-language-server` via Zed's managed Node.js runtime (`zed::node_binary_path()`).

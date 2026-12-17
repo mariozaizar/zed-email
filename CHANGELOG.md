@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
+### Changed
+
+- **Standalone Ecosystem Extraction (Zed Registry Prerequisites)**: Slimmed `zed-email` down into a focused Zed extension by consuming [`mariozaizar/tree-sitter-email`](https://github.com/mariozaizar/tree-sitter-email) (`[grammars.email]`) and [`mariozaizar/email-language-server`](https://github.com/mariozaizar/email-language-server) (`[language_servers.email-language-server]`) as standalone repositories, and removed the embedded `tree-sitter-email/`, `email-ls/`, `fixtures/`, and `scripts/` directories.
+- **Language Server Rename (`email-ls` → `email-language-server`)**: Updated `extension.toml`, `src/lib.rs`, documentation, and Zed `settings.json` examples from `lsp.email-ls` to `lsp.email-language-server`.
+- **GitHub Pages Site (`docs/`)**: Updated top navigation with circular light/dark portfolio avatar link, added the Warm Editorial **Email Toolkit** ecosystem section highlighting `zed-email`, and aligned all `mariozaizar.github.io` links to open in the same window.
+
+### Fixed
+
+- **Extension Environment Isolation (`src/lib.rs`)**: Removed automatic execution of `<worktree>/email-ls/dist/email-ls.cjs` from opened workspaces to comply with Zed Extension Publishing Prerequisites. Local unreleased LSP builds can be configured explicitly via `lsp.email-language-server.binary` in Zed `settings.json` (documented in `INSTALL.md`).
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
@@ -124,7 +136,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/mariozaizar/zed-email/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mariozaizar/zed-email/compare/v0.7.0...v1.0.0
 [0.7.0]: https://github.com/mariozaizar/zed-email/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/mariozaizar/zed-email/compare/v0.5.0...v0.6.0
