@@ -6,7 +6,7 @@ This document provides operational context, technical constraints, testing proto
 
 `zed-email` is a [Zed](https://zed.dev) editor extension providing syntax highlighting, embedded HTML injection, and code folding for raw email files (`.eml`, `.mbox`, `.mbx`, `.msg`) based on **RFC 5322**, **RFC 2045–2049 (MIME)**, and **RFC 2047 (Encoded-Words)**.
 
-The project is currently in **Phase 1 (Proof of Concept)** (see `ROADMAP.md` and `TODO.md`). The Tree-sitter grammar lives in `tree-sitter-email/` inside this repository so it can be cleanly extracted into a standalone `mariozaizar/tree-sitter-email` repo in Phase 2, with an optional editor-agnostic `email-ls` LSP server planned for Phase 4.
+The Tree-sitter grammar lives in `tree-sitter-email/` and the TypeScript/Node.js LSP server lives in `email-ls/` inside this repository, ready for future extraction into standalone repositories (see `TODO.md`).
 
 ### Key Components
 

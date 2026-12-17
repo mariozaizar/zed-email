@@ -14,6 +14,10 @@
 ((diff_body) @injection.content
   (#set! injection.language "diff"))
 
+; Inject iCal grammar into text/calendar (.ics) MIME parts (activates when Zed's iCal extension is installed)
+((calendar_body) @injection.content
+  (#set! injection.language "ical"))
+
 ; Recursively inject Email grammar into attached message/rfc822 emails
 ((rfc822_body) @injection.content
   (#set! injection.language "email"))
