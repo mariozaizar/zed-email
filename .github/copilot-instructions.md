@@ -25,7 +25,7 @@ For complete operational details, test commands, and architectural constraints, 
    - Validate `languages/email/highlights.scm`, `injections.scm`, and `folds.scm` with `./node_modules/.bin/tree-sitter query`.
 
 5. **PR & Versioning Guidelines**:
-   - Never push commits directly to the default branch (`master`/`main`) or attempt to merge PRs into the default branch; all work must be submitted through a branch PR, and merging is strictly reserved for human maintainers.
+   - Never push commits directly to the default branch (`main`) or attempt to merge PRs into the default branch; all work must be submitted through a branch PR, and merging is strictly reserved for human maintainers.
    - Perform end-to-end release preparation for every PR: determine the appropriate SemVer bump (Major, Minor, or Patch), stage the new version block in `CHANGELOG.md` with the current date (`YYYY-MM-DD`), and update comparison links.
    - Keep changelog entries and PR descriptions synchronized as the PR evolves.
-   - Merging to `master` automatically tags and publishes the release via GitHub Actions.
+   - Merging to `main` automatically tags and publishes the release via GitHub Actions.

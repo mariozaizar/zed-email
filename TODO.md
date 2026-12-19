@@ -12,7 +12,7 @@ Preparation checklist for publishing `zed-email` to [`zed-industries/extensions`
 - [x] **Slim Down `zed-email` & Update References**: Removed extracted directories, pointed `[grammars.email]` to `mariozaizar/tree-sitter-email`, renamed `[language_servers.email-language-server]`, updated `src/lib.rs`, CI workflows, docs, and GitHub Pages site
 - [ ] **Manual Verification & Registry PR**:
   - Confirm `extension.toml` version matches `extensions.toml`
-  - Check out the exact `master` commit to submit and manually test it in Zed via **Install Dev Extension** (Wasm compile, grammar clone/compile, LSP download, highlighting, injections, snippets, hovers, outline, folding, code actions)
+  - Check out the exact `main` commit to submit and manually test it in Zed via **Install Dev Extension** (Wasm compile, grammar clone/compile, LSP download, highlighting, injections, snippets, hovers, outline, folding, code actions)
   - Fork `zed-industries/extensions` to personal GitHub account, add `https://github.com/mariozaizar/zed-email.git` (HTTPS URL) as a submodule under `extensions/email`, add `[email]` to `extensions.toml`, run `pnpm sort-extensions`, and open the PR
 
 ## Parity & Polish

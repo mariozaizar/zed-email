@@ -4,7 +4,7 @@ The maintainers of `zed-email` take the security of this project seriously. This
 
 ## Supported Versions
 
-`zed-email` is currently in pre-1.0 development (`0.0.x`). Security fixes are applied to the latest release on `master`.
+`zed-email` is currently in pre-1.0 development (`0.0.x`). Security fixes are applied to the latest release on `main`.
 
 | Version | Supported |
 | ------- | --------- |
