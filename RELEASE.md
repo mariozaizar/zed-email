@@ -4,7 +4,7 @@ This extension follows [Semantic Versioning (SemVer)](https://semver.org/). Rele
 
 ## External Pull Requests
 
-1. **Merge Cleanly**: Review and merge external PRs directly into `master` without asking contributors to edit `CHANGELOG.md` or version files.
+1. **Merge Cleanly**: Review and merge external PRs directly into `main` without asking contributors to edit `CHANGELOG.md` or version files.
 2. **Curate the Release**: Follow up with a release preparation PR that bumps `version` in `extension.toml` and updates `CHANGELOG.md` (with contributor credit).
 
 ## Pre-Release Checklist
@@ -17,12 +17,12 @@ This extension follows [Semantic Versioning (SemVer)](https://semver.org/). Rele
    - Run `tree-sitter test` and `tree-sitter parse --quiet` against `fixtures/`.
    - Validate `languages/email/*.scm` queries with `tree-sitter query`.
    - Rebuild and test the dev extension locally in Zed and check `zed: open log` for zero errors.
-4. **Merge to `master`**: Merging the PR triggers the release workflow (once CI automation is configured in Phase 3).
+4. **Merge to `main`**: Merging the PR triggers the release workflow (once CI automation is configured in Phase 3).
 5. **Update Zed Extensions Registry *(Phase 3+)*:** Open a PR in `zed-industries/extensions` updating the `zed-email` submodule commit and `extensions.toml` version.
 
 ## Automated Release *(Planned — Phase 3)*
 
-When a PR introducing a new version heading in `CHANGELOG.md` is merged into `master`, GitHub Actions (`.github/workflows/release.yml`) automatically:
+When a PR introducing a new version heading in `CHANGELOG.md` is merged into `main`, GitHub Actions (`.github/workflows/release.yml`) automatically:
 
 - Detects the new version and confirms no matching tag exists yet.
 - Extracts the release notes for that version from `CHANGELOG.md`.
