@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-23
+
+### Changed
+
+- **GitHub Pages Site (`docs/`)**: Aligned the hero Zed app icon badge size and corner placement with sister sites (`vscode-email`, `email.sublime-syntax`), centered the `This repository` (`zed-email`) card in the ecosystem grid, updated the ecosystem heading to **Part of the Email ecosystem**, and pointed the primary CTA button (**👍 on Zed Extensions**) to [`zed-industries/extensions#8585`](https://github.com/zed-industries/extensions/pull/8585).
+- **Default Branch References**: Updated repository default branch references from `master` to `main` ([#21](https://github.com/mariozaizar/zed-email/pull/21)).
+
 ## [1.1.0] - 2026-12-17
 
 ### Changed
@@ -136,7 +143,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/mariozaizar/zed-email/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/mariozaizar/zed-email/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mariozaizar/zed-email/compare/v0.7.0...v1.0.0
 [0.7.0]: https://github.com/mariozaizar/zed-email/compare/v0.6.0...v0.7.0
