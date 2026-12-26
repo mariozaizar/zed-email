@@ -5,7 +5,6 @@ Planned features and upcoming milestones for **`zed-email`**. Completed capabili
 ## Parity & Polish
 
 - [ ] **Folded Multi-Line RFC 2047 Hover & Decode**: Automatically span RFC 5322 folded continuation lines when hovering or running `Email: Decode Encoded-Words` on multi-line encoded headers without requiring a manual selection
-- [ ] **Extended Image Format Notices in Base64 Hover**: Detect `WebP`, `BMP`, `ICO`, and `SVG` payloads and display a concise format notice in hover tooltips
 
 ## Upcoming Enhancements
 
