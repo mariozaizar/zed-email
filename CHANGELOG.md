@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
+### Added
+
+- **Structured `message/delivery-status` (RFC 3464) Highlighting**: Updated `[grammars.email]` to [`tree-sitter-email` `v0.1.0`](https://github.com/mariozaizar/tree-sitter-email/releases/tag/v0.1.0) (`b4f0de4`) and added highlight captures in `languages/email/highlights.scm` for DSN field names (`Action`, `Status`, `Final-Recipient`, `Diagnostic-Code`, `Reporting-MTA`, `Remote-MTA`, `Arrival-Date`, `Last-Attempt-Date`), action keywords (`failed`, `delayed`, `delivered`, `relayed`, `expanded`), type prefixes (`dns;`, `rfc822;`, `smtp;`, `X-*;`), SMTP and enhanced status codes (`5.1.1`, `550`, `550-5.1.1`), and `X-*` extension fields.
+
 ## [1.1.1] - 2026-12-23
 
 ### Changed
@@ -143,7 +149,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/mariozaizar/zed-email/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/mariozaizar/zed-email/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/mariozaizar/zed-email/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mariozaizar/zed-email/compare/v0.7.0...v1.0.0

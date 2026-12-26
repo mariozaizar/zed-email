@@ -4,15 +4,18 @@ Feature-rich email support for the [Zed](https://zed.dev) text editor, built on 
 
 ![zed-email preview](.github/social.png)
 
-## Highlights
+## Features
 
-- **RFC 5322, Auth & `Received:` Highlighting**: Structured highlighting for core headers, folded continuations, `DKIM`/`ARC`/`SPF` security headers, custom `X-*` fields, `Received:` relay traces, RFC 2047 encoded-words, URLs, and IPv4/IPv6 addresses.
-- **Nested MIME & Embedded Injections**: Linear-time C external scanner tracking nested boundary stacks (`--boundary` / `--boundary--`), with automatic highlighting for HTML/AMP HTML, XML, JSON, Diff/Patch, and recursive `message/rfc822` attached emails.
-- **Navigation, Folding & Templates (`email-language-server`)**: Hierarchical `Cmd+Shift+O` outline (`Message-ID`, `Multipart`, `Part`, `Attachment` with filenames), cross-file `Message-ID` lookup (`Cmd+T`), LSP folding for MBOX/headers/MIME/Base64, and `email-template-*` snippets with live UTC timestamps.
-- **Rich Hover Previews**: Hover timestamps for local & relative time, RFC 2047 encoded-words for decoded Unicode, and Base64 blocks for decoded text (first 100 lines) or inline PNG/JPEG/GIF image previews with pixel dimensions.
-- **Interactive Code Actions (`Cmd+.`)**: Decode/Encode Base64 & Quoted-Printable in place, decode RFC 2047 encoded-words, save attachments, generate Mermaid delivery reports (`email-delivery-report.md`), anonymize email addresses & names, and preview sanitized HTML emails in your browser.
+- Syntax highlighting and embedded language injections.
+- Built-in navigation and code folding.
+- Hover previews and sanitized browser preview.
+- Decoding and encoding commands.
+- Save attachments to files.
+- Delivery reports.
+- Email address anonymization.
+- Ready-to-use email templates.
 
-See **[FEATURES.md](FEATURES.md)** for the complete feature guide and planned capabilities.
+See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 
 ## Screenshots
 
@@ -64,9 +67,9 @@ To enable `email-language-server`'s hierarchical Document Outline (`Message-ID`,
 
 ```mermaid
 flowchart LR
-  Grammar["tree-sitter-email (Grammar & Queries)"] --> Toolkit["Email Toolkit"]
-  LSP["email-language-server (LSP Server)"] --> Toolkit
-  Ext["zed-email (Zed Extension)"] --> Toolkit
+  Grammar["tree-sitter-email (Grammar & Queries)"] --> Email["Email"]
+  LSP["email-language-server (LSP Server)"] --> Email
+  Ext["zed-email (Zed Extension)"] --> Email
 ```
 
 - **[zed-email](https://mariozaizar.github.io/zed-email/)** *(this repo)*: Thin Zed editor extension that wires `tree-sitter-email`, `email-language-server`, and email snippets together out of the box.
