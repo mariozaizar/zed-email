@@ -44,7 +44,7 @@ Hover tooltips can be toggled via `lsp.email-language-server.settings.hover.enab
 
 - **Timestamp Hover**: Hover over `Date:`, `Received:`, or MBOX timestamps to see the local time and relative time (e.g., *2 hours ago*).
 - **RFC 2047 Encoded-Word Hover**: Hover over `=?charset?B|Q?...?=` sequences to preview decoded Unicode text along with charset and encoding metadata.
-- **Base64 Block Hover**: Hover over Base64 payloads to preview decoded text (first 100 lines, charset-aware, code-fence escaped), inline images (PNG, JPEG, GIF up to 1 MB with parsed pixel dimensions & byte size), extended image format notices (WebP, BMP, ICO, and SVG with MIME type, dimensions, and byte size), or binary payload notices right at your cursor.
+- **Base64 Block Hover**: Hover over Base64 payloads to preview decoded text (first 100 lines, charset-aware, code-fence escaped), image metadata and format notices (PNG, JPEG, GIF, WebP, BMP, ICO, and SVG with MIME type, parsed pixel dimensions, byte size, and save/preview hints; inline `data:` images are opt-in via `lsp.email-language-server.settings.hover.inlineImages`), or binary payload notices right at your cursor.
 
 ## Code Actions (`Cmd+.` / `Ctrl+.` via `email-language-server`)
 
