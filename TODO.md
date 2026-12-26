@@ -17,7 +17,6 @@ Preparation checklist for publishing `zed-email` to [`zed-industries/extensions`
 
 ## Parity & Polish
 
-- [ ] **Structured `message/delivery-status` (RFC 3464) Highlighting**: Parse and highlight DSN fields (`Action`, `Status`, `Final-Recipient`, `Diagnostic-Code`), status actions (`failed`, `delayed`, `delivered`), type prefixes (`rfc822;`, `smtp;`), and SMTP/enhanced status codes inside `delivery_status_body`
 - [ ] **Folded Multi-Line RFC 2047 Hover & Decode**: Automatically span RFC 5322 folded continuation lines when hovering or running `Email: Decode Encoded-Words` on multi-line encoded headers without requiring a manual selection
 - [ ] **Extended Image Format Notices in Base64 Hover**: Detect `WebP`, `BMP`, `ICO`, and `SVG` payloads and display a concise format notice in hover tooltips
 
