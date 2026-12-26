@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-26
+
+### Security
+
+- **SHA-256 Verification for Downloaded Language Server (`src/lib.rs`)**: Hardened automatic `mariozaizar/email-language-server` downloads (`zed::latest_github_release`) to also fetch `email-language-server.cjs.sha256`, verify the bundle digest with a zero-dependency FIPS 180-4 SHA-256 implementation before caching or executing it, and discard tampered or incomplete downloads.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added
@@ -149,7 +155,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Fixtures (`fixtures/emails/`)**: Synced 31 `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` fixtures from `mariozaizar/emails@v1.1.0` via `scripts/sync_fixtures.sh` (all 31 verified with `tree-sitter parse --quiet`).
 - **GitHub Configuration & CI (`.github/`)**: Added `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml` (`github-actions`), `copilot-instructions.md`, issue/PR templates, and GitHub Actions workflows (`grammar-tests.yml`, `release.yml`, `codeql-analysis.yml`, `sync-fixtures.yml`).
 
-[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/zed-email/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/mariozaizar/zed-email/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/mariozaizar/zed-email/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/mariozaizar/zed-email/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/mariozaizar/zed-email/compare/v1.0.0...v1.1.0
